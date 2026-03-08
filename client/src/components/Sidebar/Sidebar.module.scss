@@ -1,0 +1,61 @@
+@use "../../styles/variables" as *;
+
+.sidebarContainer {
+  width: 15%;
+  height: 100vh;
+  background-color: $color-bg-sidebar;
+  padding: 55px 47px 0 47px;
+  position: relative;
+
+  .logo {
+    font-style: normal;
+    font-weight: 600;
+    font-size: 30px;
+    color: $text-title;
+
+    .logoLetters {
+      display: inline;
+      background-color: $color-primary;
+      padding: 5px;
+      color: #ffffff;
+      border-radius: 5px;
+    }
+  }
+  .menuContainer {
+    margin-top: 55px;
+    color: $text-secondary;
+    width: 100%;
+
+    .navList {
+      display: flex;
+      flex-direction: column;
+
+      .logout {
+        position: absolute;
+        bottom: 5%;
+      }
+
+      .navListItem {
+        min-width: 197px;
+        .navLink {
+          display: flex;
+          align-items: center;
+          gap: 24px;
+          font-weight: 400;
+          font-size: 18px;
+          line-height: 27px;
+          cursor: pointer;
+          padding: 10px;
+          //height: 64px;
+
+          &:hover {
+            padding: 10px;
+            background-color: $color-primary;
+            color: $color-bg-sidebar;
+            border-radius: 10px;
+          }
+        }
+      }
+    }
+  }
+}
