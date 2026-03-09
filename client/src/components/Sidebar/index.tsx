@@ -23,9 +23,19 @@ export const Sidebar = ({ isSidebarCollapsed, onClick }: SidebarProps) => {
           <span className={style.logoText}>Insights</span>
         </h1>
         {isSidebarCollapsed ? (
-          <ArrowRightToLine onClick={onClick} className={style.arrowIcon} />
+          <ArrowRightToLine
+            onClick={onClick}
+            className={style.arrowIcon}
+            role="button"
+            aria-label="Expandir barra lateral"
+          />
         ) : (
-          <ArrowLeftToLine onClick={onClick} className={style.arrowIcon} />
+          <ArrowLeftToLine
+            onClick={onClick}
+            className={style.arrowIcon}
+            role="button"
+            aria-label="Recolher barra lateral"
+          />
         )}
       </div>
 
