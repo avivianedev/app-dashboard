@@ -6,7 +6,6 @@ function App() {
 
   const toggleSidebar = () => {
     setIsSidebarCollapsed((prevState) => !prevState);
-    console.log("Sidebar collapsed:", isSidebarCollapsed);
   };
 
   return (
