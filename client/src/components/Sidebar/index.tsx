@@ -1,33 +1,49 @@
 import style from "./Sidebar.module.scss";
-import { LayoutDashboard, Calendar, LogOut } from "lucide-react";
+import {
+  LayoutDashboard,
+  Calendar,
+  LogOut,
+  ArrowLeftToLine,
+  ArrowRightToLine,
+} from "lucide-react";
 
-export const Sidebar = () => {
+type SidebarProps = {
+  isSidebarCollapsed: boolean;
+  onClick?: () => void;
+};
+
+export const Sidebar = ({ isSidebarCollapsed, onClick }: SidebarProps) => {
   return (
-    <aside className={style.sidebarContainer}>
-      <h1 className={style.logo}>
-        <span className={style.logoLetters}>SD</span>Insights
-      </h1>
+    <aside
+      className={`${style.sidebarContainer} ${isSidebarCollapsed ? style.collapsed : ""}`}
+    >
+      <div className={style.logoContainer}>
+        <h1 className={style.logo}>
+          <span className={style.logoLetters}>SD</span>
+          <span className={style.logoText}>Insights</span>
+        </h1>
+        {isSidebarCollapsed ? (
+          <ArrowRightToLine onClick={onClick} className={style.arrowIcon} />
+        ) : (
+          <ArrowLeftToLine onClick={onClick} className={style.arrowIcon} />
+        )}
+      </div>
+
       <div className={style.menuContainer}>
         <ul className={style.navList}>
           <li className={style.navListItem}>
-            <a className={style.navLink}>
-              <LayoutDashboard />
-              Dashboard
-            </a>
+            <LayoutDashboard />
+            <a className={style.navLink}>Dashboard</a>
           </li>
 
           <li className={style.navListItem}>
-            <a className={style.navLink}>
-              <Calendar />
-              Filtros
-            </a>
+            <Calendar />
+            <a className={style.navLink}>Filtros</a>
           </li>
 
           <li className={`${style.navListItem} ${style.logout}`}>
-            <a className={style.navLink}>
-              <LogOut />
-              Sair
-            </a>
+            <LogOut />
+            <a className={style.navLink}>Sair</a>
           </li>
         </ul>
       </div>
