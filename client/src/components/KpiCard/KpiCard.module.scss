@@ -1,0 +1,65 @@
+@use "../../styles/variables" as *;
+
+.kpiCardContainer {
+  width: 180px;
+  height: 184px;
+  padding: 20px;
+  border-radius: 16px;
+  margin-top: 43px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &.pink {
+    background-color: $bg-card-1;
+  }
+  &.yellow {
+    background-color: $bg-card-2;
+  }
+  &.green {
+    background-color: $bg-card-3;
+  }
+  &.purple {
+    background-color: $bg-card-4;
+  }
+
+  .kpiIconContainer {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100%;
+    color: #ffffff;
+
+    &.pink {
+      background-color: $color-icon-1;
+    }
+    &.yellow {
+      background-color: $color-icon-2;
+    }
+    &.green {
+      background-color: $color-icon-3;
+    }
+    &.purple {
+      background-color: $color-icon-4;
+    }
+  }
+
+  .kpiCardValue {
+    font-style: normal;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 32px;
+
+    color: $text-title;
+  }
+
+  .kpiTitle {
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    color: $text-neutral;
+  }
+}

@@ -3,8 +3,8 @@ import {
   LayoutDashboard,
   Calendar,
   LogOut,
-  ArrowLeftToLine,
-  ArrowRightToLine,
+  ChevronsLeft,
+  ChevronsRight,
 } from "lucide-react";
 
 type SidebarProps = {
@@ -23,14 +23,14 @@ export const Sidebar = ({ isSidebarCollapsed, onClick }: SidebarProps) => {
           <span className={style.logoText}>Insights</span>
         </h1>
         {isSidebarCollapsed ? (
-          <ArrowRightToLine
+          <ChevronsRight
             onClick={onClick}
             className={style.arrowIcon}
             role="button"
             aria-label="Expandir barra lateral"
           />
         ) : (
-          <ArrowLeftToLine
+          <ChevronsLeft
             onClick={onClick}
             className={style.arrowIcon}
             role="button"

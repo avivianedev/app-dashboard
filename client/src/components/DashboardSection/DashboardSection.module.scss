@@ -1,0 +1,27 @@
+@use "../../styles/variables" as *;
+
+.dashboardSection {
+  margin-top: 32px;
+  padding: 23px 32px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0px 4px 20px #f8f9fa;
+  border: 1px solid rgba(0, 0, 0, 0.02);
+  width: 877px;
+  height: 320px;
+
+  .sectionTitle {
+    font-style: normal;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 32px;
+    color: $text-primary;
+  }
+
+  .cardwrapper {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+  }
+}

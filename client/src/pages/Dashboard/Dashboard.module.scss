@@ -1,0 +1,6 @@
+@use "../../styles/variables" as *;
+
+.dashboardContainer {
+  padding: 45px 0 45px 45px;
+  background-color: $color-bg-body;
+}
