@@ -5,7 +5,7 @@ interface KpiCardProps {
   value: string;
   title: string;
   icon: ReactNode;
-  variant: "pink" | "yellow" | "green" | "purple";
+  variant: string;
 }
 
 export const KpiCard = ({ value, title, icon, variant }: KpiCardProps) => {

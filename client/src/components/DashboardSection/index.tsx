@@ -6,36 +6,52 @@ interface DashboardSectionProps {
   label: string;
 }
 
+const TELEPHONY_KPIS = [
+  {
+    id: "rec",
+    label: "Recebidas",
+    icon: <PhoneCall size={18} />,
+    color: "pink",
+    value: "27",
+  },
+  {
+    id: "abd",
+    label: "Abandonos",
+    icon: <PhoneOff size={18} />,
+    color: "yellow",
+    value: "2%",
+  },
+  {
+    id: "tme",
+    label: "TME",
+    icon: <Clock size={18} />,
+    color: "green",
+    value: "00:00:12",
+  },
+  {
+    id: "tma",
+    label: "TMA",
+    icon: <UserCheck size={18} />,
+    color: "purple",
+    value: "00:00:12",
+  },
+];
+
 export const DashboardSection = ({ label }: DashboardSectionProps) => {
   return (
     <div className={style.dashboardSection}>
       <h2 className={style.sectionTitle}>{label}</h2>
 
-      <div className={style.cardwrapper}>
-        <KpiCard
-          variant="pink"
-          icon={<PhoneCall />}
-          value="27"
-          title="Lig. Recebidas"
-        />
-        <KpiCard
-          variant="yellow"
-          icon={<PhoneOff />}
-          value="4%"
-          title="Abandonos"
-        />
-        <KpiCard
-          variant="green"
-          icon={<Clock />}
-          value="00:05:12"
-          title="TMA"
-        />
-        <KpiCard
-          variant="purple"
-          icon={<UserCheck />}
-          value="00:00:12"
-          title="TME"
-        />
+      <div className={style.cardWrapper}>
+        {TELEPHONY_KPIS.map((kpi) => (
+          <KpiCard
+            key={kpi.id}
+            variant={kpi.color}
+            icon={kpi.icon}
+            value={kpi.value}
+            title={kpi.label}
+          />
+        ))}
       </div>
     </div>
   );
