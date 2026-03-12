@@ -4,6 +4,7 @@
   width: 15%;
   height: 100vh;
   background-color: $color-bg-sidebar;
+
   padding: 55px 20px 0 20px;
   position: relative;
   transition: width $transition-fast;
@@ -51,7 +52,7 @@
 
     .logo {
       font-style: normal;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 24px;
       color: $text-title;
 
