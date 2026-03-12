@@ -1,6 +1,13 @@
 @use "../../styles/variables" as *;
 
 .dashboardContainer {
-  padding: 45px 0 45px 45px;
+  min-width: 85%;
+  padding: 45px;
   background-color: $color-bg-body;
+
+  .dashboardContent {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
 }
