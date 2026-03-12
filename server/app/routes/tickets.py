@@ -1,0 +1,16 @@
+from flask import Blueprint, jsonify
+
+from app.services.topdesk_service import get_incidents
+
+
+tickets_bp = Blueprint('tickets', __name__) 
+
+
+@tickets_bp.route('/api/tickets', methods=['GET']) # type: ignore
+def get_tickets():
+    data = get_incidents()
+
+    if "error" in data:
+        return jsonify({"error": data["error"]}), 400
+    
+    return jsonify(data),200
