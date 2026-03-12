@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Sidebar } from "./components/Sidebar";
+import { Dashboard } from "./pages/Dashboard";
+import "./App.css";
 
 function App() {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
@@ -9,12 +11,13 @@ function App() {
   };
 
   return (
-    <>
+    <main className="appContainer">
       <Sidebar
         onClick={toggleSidebar}
         isSidebarCollapsed={isSidebarCollapsed}
       />
-    </>
+      <Dashboard />
+    </main>
   );
 }
 
