@@ -3,7 +3,7 @@ from app.services.topdesk_service import get_incidents
 from app.utils.date_helpers import transform_date
 
 
-registro = [{'date': '', 'inc': 0, 'req': 0}]
+registro = [{'name': '', 'inc': 0, 'req': 0}]
 datas = []
 
 def count_tickets():    
@@ -15,7 +15,7 @@ def count_tickets():
         creation_date = transform_date(t['creationDate']) # type: ignore       
         if creation_date not in grouped:
             grouped[creation_date] = {
-                'date': creation_date,
+                'name': creation_date,
                 'inc': 0,
                 'req': 0
             }  
@@ -25,8 +25,10 @@ def count_tickets():
             grouped[creation_date]['inc'] += 1
         else:
             grouped[creation_date]['req'] += 1    
-        
-    return list(grouped.values())   
+     
+    list(grouped.values())
+    result = sorted(grouped.values(), key=lambda x: x['name']) 
+    return result# type: ignore
         
        
                

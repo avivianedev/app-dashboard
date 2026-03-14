@@ -4,6 +4,8 @@ import { DashboardSection } from "../../components/DashboardSection";
 import { KpiCard } from "../../components/KpiCard";
 import { Clock, UserCheck, PhoneCall, PhoneOff } from "lucide-react";
 import LineChartExample from "../../components/TicketsAnalysis";
+import { useEffect, useState } from "react";
+import { fetchTicketMetrics } from "../../services/ticketService";
 
 const TELEPHONY_KPIS = [
   {
@@ -37,6 +39,19 @@ const TELEPHONY_KPIS = [
 ];
 
 export const Dashboard = () => {
+  const [ticketData, setTicketData] = useState<[]>([]);
+
+  const loadDashboardData = async () => {
+    const result = await fetchTicketMetrics();
+    console.log("Fetched metrics:", result);
+    return setTicketData(result);
+  };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    loadDashboardData();
+  }, []);
+
   return (
     <section className={style.dashboardContainer}>
       <Title label="Dashboard" />
@@ -55,7 +70,7 @@ export const Dashboard = () => {
         </DashboardSection>
 
         <DashboardSection label="Tickets no período">
-          <LineChartExample />
+          <LineChartExample isAnimationActive={true} data={ticketData} />
         </DashboardSection>
       </div>
     </section>

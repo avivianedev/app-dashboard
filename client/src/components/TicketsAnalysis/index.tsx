@@ -9,46 +9,30 @@ import {
 } from "recharts";
 import { RechartsDevtools } from "@recharts/devtools";
 
-const data = [
-  {
-    name: "06/03",
-    inc: 99,
-    req: 115,
-  },
-  {
-    name: "07/03",
-    inc: 100,
-    req: 141,
-  },
-  {
-    name: "08/03",
-    inc: 97,
-    req: 140,
-  },
-  {
-    name: "09/03",
-    inc: 121,
-    req: 350,
-  },
-  {
-    name: "10/03",
-    inc: 250,
-    req: 127,
-  },
-  {
-    name: "11/03",
-    inc: 100,
-    req: 133,
-  },
-  {
-    name: "12/03",
-    inc: 88,
-    req: 77,
-  },
-];
+// const data = [
+//   {
+//     date: "",
+//     inc: 0,
+//     req: 0,
+//   },
+// ];
+
+type TicketMetric = {
+  name: string;
+  inc: number;
+  req: number;
+};
+
+interface LineChartExampleProps {
+  isAnimationActive?: boolean;
+  data: TicketMetric[];
+}
 
 // #endregion
-const LineChartExample = ({ isAnimationActive = true }) => (
+const LineChartExample = ({
+  isAnimationActive,
+  data,
+}: LineChartExampleProps) => (
   <LineChart
     style={{
       width: "100%",

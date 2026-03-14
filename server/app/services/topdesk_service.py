@@ -19,7 +19,7 @@ def get_incidents():
         query_params = {
             'creation_date_start': data_range[1],
             'creation_date_end' :data_range[0],
-            'pageSize' : 10
+            'pageSize' : 2700
         }
 
         r = requests.get(url, params=query_params, auth=basic, timeout=10)
