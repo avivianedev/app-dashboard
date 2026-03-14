@@ -3,7 +3,7 @@ from requests.auth import HTTPBasicAuth
 from dotenv import load_dotenv
 import os
 
-from app.utils.data_format import format_range_date
+from app.utils.date_helpers import format_range_date
 
 load_dotenv()
 
@@ -19,7 +19,7 @@ def get_incidents():
         query_params = {
             'creation_date_start': data_range[1],
             'creation_date_end' :data_range[0],
-            'pageSize' : 1500
+            'pageSize' : 2700
         }
 
         r = requests.get(url, params=query_params, auth=basic, timeout=10)
