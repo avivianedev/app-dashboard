@@ -1,4 +1,4 @@
-import style from "./Dashboard.module.scss";
+import style from "./Overview.module.scss";
 import { Title } from "../../components/Title";
 import { DashboardSection } from "../../components/DashboardSection";
 import { KpiCard } from "../../components/KpiCard";
@@ -6,6 +6,7 @@ import { Clock, UserCheck, PhoneCall, PhoneOff } from "lucide-react";
 import LineChartExample from "../../components/TicketsAnalysis";
 import { useEffect, useState } from "react";
 import { fetchTicketMetrics } from "../../services/ticketService";
+import { Container } from "../../components/Container";
 
 const TELEPHONY_KPIS = [
   {
@@ -38,7 +39,7 @@ const TELEPHONY_KPIS = [
   },
 ];
 
-export const Dashboard = () => {
+export const Overview = () => {
   const [ticketData, setTicketData] = useState<[]>([]);
 
   const loadDashboardData = async () => {
@@ -54,9 +55,10 @@ export const Dashboard = () => {
 
   return (
     <section className={style.dashboardContainer}>
-      <Title label="Dashboard" />
-
-      <div className={style.dashboardContent}>
+      <Container>
+        <Title label="Visão Geral" />
+      </Container>
+      <Container>
         <DashboardSection label="Ligações do dia">
           {TELEPHONY_KPIS.map((kpi) => (
             <KpiCard
@@ -68,11 +70,15 @@ export const Dashboard = () => {
             />
           ))}
         </DashboardSection>
+      </Container>
 
-        <DashboardSection label="Tickets no período">
-          <LineChartExample isAnimationActive={true} data={ticketData} />
-        </DashboardSection>
-      </div>
+      <Container>
+        <div className={style.dashboardContent}>
+          <DashboardSection label="Tickets no período">
+            <LineChartExample isAnimationActive={true} data={ticketData} />
+          </DashboardSection>
+        </div>
+      </Container>
     </section>
   );
 };
