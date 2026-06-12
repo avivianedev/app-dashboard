@@ -3,17 +3,109 @@
 .sidebarContainer {
   width: 15%;
   height: 100vh;
-  background-color: $color-bg-sidebar;
-
-  padding: 55px 20px 0 20px;
+  background: $sidebar-bg;
   position: relative;
   transition: width $transition-fast;
   display: flex;
   flex-direction: column;
+  color: $sidebar-section-label;
+
+  .logoContainer {
+    display: flex;
+    align-items: center;
+    padding: 55px 20px;
+
+    .containerMenuIcon {
+      display: none;
+    }
+
+    .logo {
+      font-style: normal;
+      font-weight: $logo-font-weight;
+      font-size: $logo-font-size;
+      color: $logo-badge-text;
+
+      .logoLetters {
+        display: inline;
+        background-color: $logo-badge-bg;
+        padding: 8px;
+        color: $logo-badge-text;
+        border-radius: 5px;
+        font-weight: $font-weight-semibold;
+      }
+      .logoText {
+        font-weight: $font-weight-semibold;
+      }
+    }
+
+    .arrowIcon {
+      cursor: pointer;
+      position: absolute;
+      right: 0;
+      color: $text-on-dark;
+    }
+  }
+
+  .menuLine {
+    border: none;
+    height: 1px;
+    background-color: $sidebar-divider;
+  }
+
+  .menuContainer {
+    margin-top: 20px;
+    width: 100%;
+
+    .navList {
+      display: flex;
+      flex-direction: column;
+      min-width: 197px;
+      .logout {
+        min-width: 100%;
+        position: absolute;
+        bottom: 5%;
+      }
+
+      .navListItem {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        padding: 10px;
+        gap: 10px;
+        border-left: 4px solid transparent; //height: 40px;
+
+        &:hover {
+          padding: 10px;
+          background: $sidebar-bg-deep;
+          transition: background-color $transition-fast;
+          border-left: 4px solid $logo-badge-bg;
+
+          .iconList {
+            color: $logo-badge-bg;
+          }
+
+          .navLink {
+            font-weight: $font-weight-semibold;
+            color: $text-on-dark;
+          }
+        }
+        .navLink {
+          display: flex;
+          align-items: center;
+          gap: 24px;
+          font-weight: 400;
+          font-size: 16px;
+          color: $sidebar-section-label;
+          font-weight: $font-weight-semibold;
+
+          //
+        }
+      }
+    }
+  }
 
   &.collapsed {
-    width: 4.5rem;
-    padding: 55px 5px 0 5px;
+    width: $sidebar-width-collapsed;
     transition: width $transition-fast;
 
     .logoContainer {
@@ -24,18 +116,24 @@
       }
     }
 
+    .menuLine {
+      display: none;
+    }
+
     .menuContainer {
-      width: 5rem;
+      width: $sidebar-width-collapsed;
+      transition: width $transition-fast;
       .navList {
+        min-width: 100%;
+        align-items: center;
+
         .logout {
           min-width: 3rem;
         }
         .navListItem {
-          width: 3rem;
+          border-left: none;
           &:hover {
-            padding: 10px;
-            background-color: $color-primary;
-            color: $color-bg-sidebar;
+            //padding: 10px;
             border-radius: 10px;
           }
           .navLink {
@@ -45,72 +143,69 @@
       }
     }
   }
+}
 
-  .logoContainer {
-    display: flex;
-    align-items: center;
+@media (max-width: 1024px) {
+  .sidebarContainer {
+    width: 100%;
+    height: auto;
+    justify-content: space-between;
+    transition: width $transition-fast;
+    position: relative;
 
-    .logo {
-      font-style: normal;
-      font-weight: 700;
-      font-size: 24px;
-      color: $text-title;
-
-      .logoLetters {
-        display: inline;
-        background-color: $color-primary;
-        padding: 5px;
-        color: #ffffff;
-        border-radius: 5px;
-      }
-    }
-
-    .arrowIcon {
-      cursor: pointer;
-      position: absolute;
-      right: 0;
-    }
-  }
-
-  .menuContainer {
-    margin-top: 55px;
-    color: $text-secondary;
-    width: 197px;
-
-    .navList {
-      display: flex;
-      flex-direction: column;
-      min-width: 197px;
-      .logout {
-        min-width: 197px;
-        position: absolute;
-        bottom: 5%;
+    .logoContainer {
+      .arrowIcon {
+        display: none;
       }
 
-      .navListItem {
+      .containerMenuIcon {
         display: flex;
         align-items: center;
-        cursor: pointer;
-        padding: 8px;
-        gap: 24px;
-        height: 40px;
+        position: absolute;
+        right: 20px;
+        border: 0.5px solid $sidebar-section-label;
+        padding: 8px 15px;
+        border-radius: 5px;
+        color: white;
+      }
+    }
 
-        &:hover {
-          padding: 10px;
-          background-color: $color-primary;
-          color: $color-bg-sidebar;
-          border-radius: 10px;
-        }
-        .navLink {
-          display: flex;
-          align-items: center;
-          gap: 24px;
-          font-weight: 400;
-          font-size: 18px;
-          //line-height: 27px;
+    .menuContainer {
+      display: flex;
+      margin-top: 0;
+      width: 100%;
 
-          //
+      max-height: 0;
+      opacity: 0;
+      visibility: hidden;
+      overflow: hidden;
+      transition:
+        max-height $transition-fast,
+        opacity $transition-fast,
+        visibility $transition-fast;
+
+      .navList {
+        width: 100%;
+        gap: 5px;
+
+        .logout {
+          position: unset;
         }
+        .navListItem {
+          .iconList {
+            width: 18px;
+          }
+        }
+      }
+
+      &.menuOpen {
+        max-height: 500px;
+        opacity: 1;
+        visibility: visible;
+        transition:
+          max-height $transition-fast,
+          opacity $transition-fast,
+          visibility $transition-fast;
       }
     }
   }
