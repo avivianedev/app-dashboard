@@ -1,0 +1,20 @@
+@use "../../styles/variables" as *;
+
+.logo {
+  font-style: normal;
+  font-weight: $logo-font-weight;
+  font-size: $logo-font-size;
+  color: $logo-badge-text;
+
+  .logoLetters {
+    display: inline;
+    background-color: $logo-badge-bg;
+    padding: 8px;
+    color: $logo-badge-text;
+    border-radius: 5px;
+    font-weight: $font-weight-semibold;
+  }
+  .logoText {
+    font-weight: $font-weight-semibold;
+  }
+}

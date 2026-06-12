@@ -1,3 +1,9 @@
 .appContainer {
   display: flex;
 }
+
+@media (max-width: 1024px) {
+  .appContainer {
+    flex-direction: column;
+  }
+}

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "../Logo";
+import { NavLink } from "react-router";
 
 type SidebarProps = {
   isSidebarCollapsed: boolean;
@@ -67,23 +68,31 @@ export const Sidebar = ({ isSidebarCollapsed, onClick }: SidebarProps) => {
       >
         <ul className={style.navList}>
           <li className={style.navListItem}>
-            <LayoutDashboard className={style.iconList} size={22} />
-            <a className={style.navLink}>Visão geral</a>
+            <NavLink className={style.wrapperLink} to="/">
+              <LayoutDashboard className={style.iconList} size={22} />
+              <p className={style.navLink}>Visão geral</p>
+            </NavLink>
           </li>
 
           <li className={style.navListItem}>
-            <Ticket className={style.iconList} size={22} />
-            <a className={style.navLink}>Tickets</a>
+            <NavLink to="/tickets" className={style.wrapperLink}>
+              <Ticket className={style.iconList} size={22} />
+              <p className={style.navLink}>Tickets</p>
+            </NavLink>
           </li>
 
           <li className={style.navListItem}>
-            <UsersRound className={style.iconList} size={22} />
-            <a className={style.navLink}>Agentes</a>
+            <NavLink to="/agents" className={style.wrapperLink}>
+              <UsersRound className={style.iconList} size={22} />
+              <p className={style.navLink}>Agentes</p>
+            </NavLink>
           </li>
 
           <li className={style.navListItem}>
-            <ChartSpline className={style.iconList} size={22} />
-            <a className={style.navLink}>Relatórios</a>
+            <NavLink to="/reports" className={style.wrapperLink}>
+              <ChartSpline className={style.iconList} size={22} />
+              <p className={style.navLink}>Relatório</p>
+            </NavLink>
           </li>
 
           <li className={`${style.navListItem} ${style.logout}`}>
