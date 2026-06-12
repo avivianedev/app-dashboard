@@ -19,25 +19,6 @@
       display: none;
     }
 
-    .logo {
-      font-style: normal;
-      font-weight: $logo-font-weight;
-      font-size: $logo-font-size;
-      color: $logo-badge-text;
-
-      .logoLetters {
-        display: inline;
-        background-color: $logo-badge-bg;
-        padding: 8px;
-        color: $logo-badge-text;
-        border-radius: 5px;
-        font-weight: $font-weight-semibold;
-      }
-      .logoText {
-        font-weight: $font-weight-semibold;
-      }
-    }
-
     .arrowIcon {
       cursor: pointer;
       position: absolute;
@@ -46,20 +27,21 @@
     }
   }
 
-  .menuLine {
+  .sidebarDivider {
     border: none;
     height: 1px;
     background-color: $sidebar-divider;
   }
 
   .menuContainer {
-    margin-top: 20px;
+    //margin-top: 20px;
     width: 100%;
+    max-height: 500px;
 
     .navList {
       display: flex;
       flex-direction: column;
-      min-width: 197px;
+      //min-width: 197px;
       .logout {
         min-width: 100%;
         position: absolute;
@@ -116,7 +98,7 @@
       }
     }
 
-    .menuLine {
+    .sidebarDivider {
       display: none;
     }
 

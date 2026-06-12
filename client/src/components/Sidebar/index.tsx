@@ -12,6 +12,7 @@ import {
   Ticket,
 } from "lucide-react";
 import { useState } from "react";
+import { Logo } from "../Logo";
 
 type SidebarProps = {
   isSidebarCollapsed: boolean;
@@ -29,10 +30,7 @@ export const Sidebar = ({ isSidebarCollapsed, onClick }: SidebarProps) => {
       className={`${style.sidebarContainer} ${isSidebarCollapsed ? style.collapsed : ""}`}
     >
       <div className={style.logoContainer}>
-        <h1 className={style.logo}>
-          <span className={style.logoLetters}>SC</span>
-          <span className={style.logoText}>SupportCenter</span>
-        </h1>
+        <Logo colapse={isSidebarCollapsed} />
 
         <div className={style.containerMenuIcon}>
           {openMenu ? (
@@ -62,7 +60,7 @@ export const Sidebar = ({ isSidebarCollapsed, onClick }: SidebarProps) => {
           />
         )}
       </div>
-      <hr className={style.menuLine} />
+      <hr className={style.sidebarDivider} />
 
       <div
         className={`${style.menuContainer} ${openMenu ? style.menuOpen : ""} `}
@@ -94,6 +92,7 @@ export const Sidebar = ({ isSidebarCollapsed, onClick }: SidebarProps) => {
           </li>
         </ul>
       </div>
+      <hr className={style.sidebarDivider} />
     </aside>
   );
 };
