@@ -1,17 +1,257 @@
-// Typography
-$font-main: "Poppins", sans-serif;
+// // Typography
+// $font-main: "Poppins", sans-serif;
 
-// Brand Colors
-$color-primary: #5d5fef;
-$color-bg-body: #fafbfc;
-$color-bg-sidebar: #e9ecef;
+// // Brand Colors
+// $color-primary: #0040a6;
+// $color-secondary: #0073e6;
+// $color-terciary: #106ebe;
+// $color-bg-body: #fafbfc;
+// $color-bg-sidebar: #e9ecef;
 
-// Text Colors
-$text-title: #151d48;
-$text-primary: #05004e;
-$text-secondary: #737791;
+// //Aside
+// $color-bg-gradient: linear-gradient(
+//   135deg,
+//   #0073e6 0%,
+//   #0040a6 45%,
+//   #001a66 100%
+// );
 
-$text-neutral: #425166;
+// // Text Colors
+// $text-title: #151d48;
+// $text-primary: #05004e;
+// $text-secondary: #ffffff;
+// $text-neutral: #425166;
+
+// // KPI Cards Backgrounds (Pastel)
+// $bg-card-1: #ffe2e5;
+// $bg-card-2: #fff4de;
+// $bg-card-3: #d7f6e2;
+// $bg-card-4: #f3e8ff;
+
+// // KPI Icons Colors (Vibrant)
+// $color-icon-1: #fa5a7d;
+// $color-icon-2: #ff947a;
+// $color-icon-3: #3cd856;
+// $color-icon-4: #bf83ff;
+
+// // Effects
+// $shadow-main: 0px 20px 50px rgba(55, 69, 87, 0.1);
+// $border-radius-lg: 16px;
+// $transition-fast: 0.3s ease;
+
+// $bg-app: #f0f2f5;
+
+// =============================================================================
+// _variables.scss — SD Insights · Design System
+// Service Desk Dashboard
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Sidebar — Azul Naval/Petróleo
+// -----------------------------------------------------------------------------
+
+$sidebar-bg-deep: #1a3557; // fundo principal da sidebar
+$sidebar-bg: #0b1e3d; // variante mais escura (hover de seção, footer)
+$sidebar-active-bg: rgba(74, 137, 184, 0.18); // fundo do item ativo
+$sidebar-active-border: #4a89b8; // borda-left do item ativo
+$sidebar-icon-active: #7fb3d3; // ícone e texto do item ativo
+$sidebar-text-active: #ffffff; // label do item ativo
+$sidebar-text-inactive: rgba(255, 255, 255, 0.55); // labels inativos
+$sidebar-icon-inactive: rgba(255, 255, 255, 0.4); // ícones inativos
+$sidebar-section-label: rgba(
+  255,
+  255,
+  255,
+  0.25
+); // rótulos de seção (ex: "Filas")
+$sidebar-divider: rgba(255, 255, 255, 0.08); // separadores internos
+$sidebar-width: 220px;
+$sidebar-width-collapsed: 75px;
+$sidebar-hover-bg: rgba(255, 255, 255, 0.06);
+
+// -----------------------------------------------------------------------------
+// Logo / Badge "SD"
+// -----------------------------------------------------------------------------
+
+$logo-badge-bg: #4a89b8; // fundo do badge SD (azul metálico — menos saturado que o ciano atual)
+$logo-badge-text: #ffffff;
+$logo-text-color: #ffffff;
+$logo-font-size: 15px;
+$logo-font-weight: 600;
+
+// Nota: se quiser manter o ciano original, substitua $logo-badge-bg por #00C8D7
+// e $logo-badge-text por #0B1E3D para garantir contraste.
+
+// -----------------------------------------------------------------------------
+// Área de conteúdo — Fundo & Superfícies
+// -----------------------------------------------------------------------------
+
+$page-bg: #f4f6f9; // fundo geral da página (fora dos cards)
+$card-bg: #ffffff; // fundo dos cards
+$card-border: #dde2ea; // borda dos cards
+$card-border-radius: 10px;
+$card-padding: 1rem 1.25rem;
+
+$surface-secondary: #edf0f5; // fundo de linhas alternadas em tabelas, inputs
+
+// -----------------------------------------------------------------------------
+// Tipografia
+// -----------------------------------------------------------------------------
+
+$font-family-base:
+  "Inter",
+  "Segoe UI",
+  system-ui,
+  -apple-system,
+  sans-serif;
+
+// Tamanhos
+$font-size-xs: 11px; // metadados, timestamps, labels de seção
+$font-size-sm: 12px; // badges, notas, metadados secundários
+$font-size-base: 14px; // corpo de texto, itens de lista
+$font-size-md: 16px; // subtítulos de card
+$font-size-lg: 18px; // títulos de seção
+$font-size-xl: 24px; // título de página
+
+// Pesos
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600; // reservado para o logo e destaques pontuais
+
+// Line-height
+$line-height-base: 1.5;
+$line-height-tight: 1.2;
+
+// Cores de texto (área de conteúdo)
+$text-primary: #1c2b3a; // títulos, valores de métrica
+$text-secondary: #4a5568; // corpo, descrições
+$text-muted: #6b7a90; // timestamps, metadados, placeholders
+$text-on-dark: #ffffff; // texto sobre sidebar ou fundos escuros
+$text-link: #1f4068;
+
+// -----------------------------------------------------------------------------
+// Paleta de Status — Prioridade de Tickets
+// -----------------------------------------------------------------------------
+
+// Crítico
+$priority-critical-bg: #fdecea;
+$priority-critical-text: #b71c1c;
+$priority-critical-solid: #e53935;
+
+// Alto
+$priority-high-bg: #fff3e0;
+$priority-high-text: #bf360c;
+$priority-high-solid: #f57c00;
+
+// Médio
+$priority-medium-bg: #fffde7;
+$priority-medium-text: #f57f17;
+$priority-medium-solid: #f9a825;
+
+// Baixo
+$priority-low-bg: #f3f4f6;
+$priority-low-text: #4b5563;
+$priority-low-solid: #9ca3af;
+
+// -----------------------------------------------------------------------------
+// Paleta de Status — Estado do Ticket
+// -----------------------------------------------------------------------------
+
+// Em andamento
+$status-inprogress-bg: #e3f2fd;
+$status-inprogress-text: #0d47a1;
+$status-inprogress-solid: #1565c0;
+
+// Resolvido
+$status-resolved-bg: #e8f5e9;
+$status-resolved-text: #1b5e20;
+$status-resolved-solid: #2e7d32;
+
+// Aguardando
+$status-waiting-bg: #eceff1;
+$status-waiting-text: #455a64;
+$status-waiting-solid: #78909c;
+
+// Escalado N2 (preparado para escalabilidade de filas)
+$status-escalated-bg: #ede7f6;
+$status-escalated-text: #4527a0;
+$status-escalated-solid: #6a1b9a;
+
+// -----------------------------------------------------------------------------
+// Botões
+// -----------------------------------------------------------------------------
+
+// Primário
+$btn-primary-bg: #1f4068;
+$btn-primary-text: #ffffff;
+$btn-primary-hover-bg: #1a3557;
+
+// Secundário (outline)
+$btn-secondary-border: #1f4068;
+$btn-secondary-text: #1f4068;
+$btn-secondary-hover-bg: rgba(31, 64, 104, 0.06);
+
+// Ghost
+$btn-ghost-border: #dde2ea;
+$btn-ghost-text: #6b7a90;
+$btn-ghost-hover-bg: #edf0f5;
+
+// Destrutivo
+$btn-danger-bg: #fdecea;
+$btn-danger-text: #c62828;
+$btn-danger-hover-bg: #ffcdd2;
+
+// Sucesso
+$btn-success-bg: #e8f5e9;
+$btn-success-text: #1b5e20;
+$btn-success-hover-bg: #c8e6c9;
+
+// Dimensões
+$btn-padding-y: 8px;
+$btn-padding-x: 18px;
+$btn-font-size: 14px;
+$btn-font-weight: 500;
+$btn-border-radius: 6px;
+
+// -----------------------------------------------------------------------------
+// Badges / Pills
+// -----------------------------------------------------------------------------
+
+$badge-padding-y: 3px;
+$badge-padding-x: 10px;
+$badge-border-radius: 20px;
+$badge-font-size: 12px;
+$badge-font-weight: 500;
+
+// -----------------------------------------------------------------------------
+// Bordas & Espaçamentos
+// -----------------------------------------------------------------------------
+
+$border-color: #dde2ea;
+$border-radius-sm: 4px;
+$border-radius-md: 6px;
+$border-radius-lg: 10px;
+$border-radius-xl: 16px;
+
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 12px;
+$spacing-lg: 16px;
+$spacing-xl: 24px;
+$spacing-2xl: 32px;
+
+// -----------------------------------------------------------------------------
+// Métricas / KPI Cards
+// -----------------------------------------------------------------------------
+
+$metric-value-size: 26px;
+$metric-value-weight: 500;
+$metric-value-color: #1c2b3a;
+$metric-label-size: 11px;
+$metric-label-color: #6b7a90;
+
+// Valor em alerta (ex: SLA em risco)
+$metric-danger-color: #e53935;
 
 // KPI Cards Backgrounds (Pastel)
 $bg-card-1: #ffe2e5;
@@ -25,9 +265,21 @@ $color-icon-2: #ff947a;
 $color-icon-3: #3cd856;
 $color-icon-4: #bf83ff;
 
+// -----------------------------------------------------------------------------
+// Sombras (uso mínimo — apenas onde necessário)
+// -----------------------------------------------------------------------------
+
+$shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06);
+$shadow-dropdown: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+// -----------------------------------------------------------------------------
+// Transições
+// -----------------------------------------------------------------------------
+
+$transition-fast: 150ms ease;
+$transition-base: 250ms ease;
+
 // Effects
 $shadow-main: 0px 20px 50px rgba(55, 69, 87, 0.1);
 $border-radius-lg: 16px;
 $transition-fast: 0.3s ease;
-
-$bg-app: #f0f2f5;

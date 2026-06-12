@@ -1,11 +1,17 @@
+import { RxHamburgerMenu } from "react-icons/rx";
+import { TfiClose } from "react-icons/tfi";
+
 import style from "./Sidebar.module.scss";
 import {
   LayoutDashboard,
-  Calendar,
   LogOut,
   ChevronsLeft,
   ChevronsRight,
+  ChartSpline,
+  UsersRound,
+  Ticket,
 } from "lucide-react";
+import { useState } from "react";
 
 type SidebarProps = {
   isSidebarCollapsed: boolean;
@@ -13,15 +19,33 @@ type SidebarProps = {
 };
 
 export const Sidebar = ({ isSidebarCollapsed, onClick }: SidebarProps) => {
+  const [openMenu, setOpenMenu] = useState(false);
+
+  const handleOpenMenuResponsive = () => {
+    setOpenMenu((prevState) => !prevState);
+  };
   return (
     <aside
       className={`${style.sidebarContainer} ${isSidebarCollapsed ? style.collapsed : ""}`}
     >
       <div className={style.logoContainer}>
         <h1 className={style.logo}>
-          <span className={style.logoLetters}>SD</span>
-          <span className={style.logoText}>Insights</span>
+          <span className={style.logoLetters}>SC</span>
+          <span className={style.logoText}>SupportCenter</span>
         </h1>
+
+        <div className={style.containerMenuIcon}>
+          {openMenu ? (
+            <TfiClose onClick={handleOpenMenuResponsive} />
+          ) : (
+            <RxHamburgerMenu
+              color="white"
+              size={20}
+              onClick={handleOpenMenuResponsive}
+            />
+          )}
+        </div>
+
         {isSidebarCollapsed ? (
           <ChevronsRight
             onClick={onClick}
@@ -38,21 +62,34 @@ export const Sidebar = ({ isSidebarCollapsed, onClick }: SidebarProps) => {
           />
         )}
       </div>
+      <hr className={style.menuLine} />
 
-      <div className={style.menuContainer}>
+      <div
+        className={`${style.menuContainer} ${openMenu ? style.menuOpen : ""} `}
+      >
         <ul className={style.navList}>
           <li className={style.navListItem}>
-            <LayoutDashboard />
-            <a className={style.navLink}>Dashboard</a>
+            <LayoutDashboard className={style.iconList} size={22} />
+            <a className={style.navLink}>Visão geral</a>
           </li>
 
           <li className={style.navListItem}>
-            <Calendar />
-            <a className={style.navLink}>Filtros</a>
+            <Ticket className={style.iconList} size={22} />
+            <a className={style.navLink}>Tickets</a>
+          </li>
+
+          <li className={style.navListItem}>
+            <UsersRound className={style.iconList} size={22} />
+            <a className={style.navLink}>Agentes</a>
+          </li>
+
+          <li className={style.navListItem}>
+            <ChartSpline className={style.iconList} size={22} />
+            <a className={style.navLink}>Relatórios</a>
           </li>
 
           <li className={`${style.navListItem} ${style.logout}`}>
-            <LogOut />
+            <LogOut className={style.iconList} size={22} />
             <a className={style.navLink}>Sair</a>
           </li>
         </ul>

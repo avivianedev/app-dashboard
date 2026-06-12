@@ -7,8 +7,8 @@
 }
 
 body {
-  font-family: $font-main;
-  background-color: $color-bg-body;
+  font-family: $font-family-base;
+  background-color: $page-bg;
   color: $text-primary;
   -webkit-font-smoothing: antialiased;
 }

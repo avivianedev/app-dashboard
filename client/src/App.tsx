@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Sidebar } from "./components/Sidebar";
-import { Dashboard } from "./pages/Dashboard";
+
 import "./App.css";
 
 function App() {
@@ -16,7 +16,7 @@ function App() {
         onClick={toggleSidebar}
         isSidebarCollapsed={isSidebarCollapsed}
       />
-      <Dashboard />
+      {/* <Dashboard /> */}
     </main>
   );
 }
