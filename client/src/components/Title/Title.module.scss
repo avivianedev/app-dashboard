@@ -1,9 +1,9 @@
 @use "../../styles/variables" as *;
 
 .tittle {
-  font-style: normal;
-  font-weight: 600;
-  font-size: 30px;
-  line-height: 140%;
-  color: $text-secondary;
+  font-style: $font-weight-regular;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-xl;
+  line-height: $line-height-base;
+  color: $text-primary;
 }

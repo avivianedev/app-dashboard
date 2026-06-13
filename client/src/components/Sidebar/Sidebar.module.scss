@@ -34,7 +34,6 @@
   }
 
   .menuContainer {
-    //margin-top: 20px;
     width: 100%;
     max-height: 500px;
 
@@ -55,6 +54,7 @@
         padding: 10px;
         gap: 10px;
         border-left: 4px solid transparent; //height: 40px;
+        height: 42px;
 
         &:hover {
           padding: 10px;
@@ -71,6 +71,23 @@
             color: $text-on-dark;
           }
         }
+
+        &.active {
+          padding: 10px;
+          background: $sidebar-bg-deep;
+          transition: background-color $transition-fast;
+          border-left: 4px solid $logo-badge-bg;
+
+          .iconList {
+            color: $logo-badge-bg;
+          }
+
+          .navLink {
+            font-weight: $font-weight-semibold;
+            color: $text-on-dark;
+          }
+        }
+
         .wrapperLink {
           display: flex;
           gap: 24px;
@@ -117,11 +134,9 @@
         }
         .navListItem {
           border-left: none;
-          display: inline;
-          &:hover {
-            //padding: 10px;
-            border-radius: 10px;
-          }
+          display: block;
+          align-items: center;
+
           .navLink {
             display: none;
           }

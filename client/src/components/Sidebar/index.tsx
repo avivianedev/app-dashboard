@@ -23,6 +23,9 @@ type SidebarProps = {
 export const Sidebar = ({ isSidebarCollapsed, onClick }: SidebarProps) => {
   const [openMenu, setOpenMenu] = useState(false);
 
+  const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+    isActive ? `${style.navListItem} ${style.active}` : `${style.navListItem}`;
+
   const handleOpenMenuResponsive = () => {
     setOpenMenu((prevState) => !prevState);
   };
@@ -67,29 +70,29 @@ export const Sidebar = ({ isSidebarCollapsed, onClick }: SidebarProps) => {
         className={`${style.menuContainer} ${openMenu ? style.menuOpen : ""} `}
       >
         <ul className={style.navList}>
-          <li className={style.navListItem}>
-            <NavLink className={style.wrapperLink} to="/">
+          <li className={""}>
+            <NavLink className={navLinkClass} to="/">
               <LayoutDashboard className={style.iconList} size={22} />
               <p className={style.navLink}>Visão geral</p>
             </NavLink>
           </li>
 
-          <li className={style.navListItem}>
-            <NavLink to="/tickets" className={style.wrapperLink}>
+          <li className={""}>
+            <NavLink to="/tickets" className={navLinkClass}>
               <Ticket className={style.iconList} size={22} />
               <p className={style.navLink}>Tickets</p>
             </NavLink>
           </li>
 
-          <li className={style.navListItem}>
-            <NavLink to="/agents" className={style.wrapperLink}>
+          <li className={""}>
+            <NavLink to="/agents" className={navLinkClass}>
               <UsersRound className={style.iconList} size={22} />
               <p className={style.navLink}>Agentes</p>
             </NavLink>
           </li>
 
-          <li className={style.navListItem}>
-            <NavLink to="/reports" className={style.wrapperLink}>
+          <li className={""}>
+            <NavLink to="/reports" className={navLinkClass}>
               <ChartSpline className={style.iconList} size={22} />
               <p className={style.navLink}>Relatório</p>
             </NavLink>

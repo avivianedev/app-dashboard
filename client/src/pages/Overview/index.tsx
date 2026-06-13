@@ -54,11 +54,11 @@ export const Overview = () => {
   }, []);
 
   return (
-    <section className={style.dashboardContainer}>
+    <>
       <Container>
         <Title label="Visão Geral" />
       </Container>
-      <Container>
+      {/* <Container>
         <DashboardSection label="Ligações do dia">
           {TELEPHONY_KPIS.map((kpi) => (
             <KpiCard
@@ -70,15 +70,19 @@ export const Overview = () => {
             />
           ))}
         </DashboardSection>
-      </Container>
 
-      <Container>
-        <div className={style.dashboardContent}>
-          <DashboardSection label="Tickets no período">
-            <LineChartExample isAnimationActive={true} data={ticketData} />
-          </DashboardSection>
-        </div>
-      </Container>
-    </section>
+        <DashboardSection label="Ligações do dia">
+          {TELEPHONY_KPIS.map((kpi) => (
+            <KpiCard
+              key={kpi.id}
+              variant={kpi.color}
+              icon={kpi.icon}
+              value={kpi.value}
+              title={kpi.label}
+            />
+          ))}
+        </DashboardSection>
+      </Container> */}
+    </>
   );
 };
