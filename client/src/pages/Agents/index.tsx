@@ -3,7 +3,7 @@ import { Title } from "../../components/Title";
 
 export const Agents = () => {
   return (
-    <Container>
+    <Container variantTitle="title">
       <Title label="Agentes" />
     </Container>
   );
