@@ -2,10 +2,20 @@ import style from "./Overview.module.scss";
 import { Title } from "../../components/Title";
 import { DashboardSection } from "../../components/DashboardSection";
 import { KpiCard } from "../../components/KpiCard";
-import { Clock, UserCheck, PhoneCall, PhoneOff } from "lucide-react";
-import LineChartExample from "../../components/TicketsAnalysis";
-import { useEffect, useState } from "react";
-import { fetchTicketMetrics } from "../../services/ticketService";
+import {
+  Clock,
+  UserCheck,
+  PhoneCall,
+  PhoneOff,
+  Ticket,
+  TicketPlus,
+  CircleCheck,
+  Kanban,
+  ClipboardList,
+  SquareCheckBig,
+  Target,
+} from "lucide-react";
+
 import { Container } from "../../components/Container";
 
 const TELEPHONY_KPIS = [
@@ -39,28 +49,47 @@ const TELEPHONY_KPIS = [
   },
 ];
 
+const TICKETS_KPIS = [
+  {
+    id: "rec",
+    label: "Tickets abertos",
+    icon: <TicketPlus size={18} />,
+    color: "neutral",
+    value: "27",
+  },
+  {
+    id: "abd",
+    label: "Tickets fechados",
+    icon: <SquareCheckBig size={18} />,
+    color: "neutral",
+    value: "2%",
+  },
+  {
+    id: "tme",
+    label: "Backlog",
+    icon: <ClipboardList size={18} />,
+    color: "neutral",
+    value: "00:00:12",
+  },
+  {
+    id: "tma",
+    label: "FCR do dia",
+    icon: <Target size={18} />,
+    color: "neutral",
+    value: "00:00:12",
+  },
+];
+
 export const Overview = () => {
-  const [ticketData, setTicketData] = useState<[]>([]);
-
-  const loadDashboardData = async () => {
-    const result = await fetchTicketMetrics();
-    console.log("Fetched metrics:", result);
-    return setTicketData(result);
-  };
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    loadDashboardData();
-  }, []);
-
   return (
     <>
-      <Container>
+      <Container variantTitle="title">
         <Title label="Visão Geral" />
       </Container>
-      {/* <Container>
-        <DashboardSection label="Ligações do dia">
-          {TELEPHONY_KPIS.map((kpi) => (
+
+      <Container>
+        <DashboardSection label="Chamados">
+          {TICKETS_KPIS.map((kpi) => (
             <KpiCard
               key={kpi.id}
               variant={kpi.color}
@@ -82,7 +111,7 @@ export const Overview = () => {
             />
           ))}
         </DashboardSection>
-      </Container> */}
+      </Container>
     </>
   );
 };

@@ -38,7 +38,7 @@ $logo-font-weight: 600;
 // Área de conteúdo — Fundo & Superfícies
 // -----------------------------------------------------------------------------
 
-$page-bg: #f4f6f9; // fundo geral da página (fora dos cards)
+$page-bg: #f7f7f7; // fundo geral da página (fora dos cards)
 $card-bg: #ffffff; // fundo dos cards
 $card-border: #dde2ea; // borda dos cards
 $card-border-radius: 10px;
@@ -235,3 +235,14 @@ $transition-base: 250ms ease;
 $shadow-main: 0px 20px 50px rgba(55, 69, 87, 0.1);
 $border-radius-lg: 16px;
 $transition-fast: 0.3s ease;
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  color: var(--color-neutral-white);
+  border: 1px solid var(--color-secondary-4);
+}

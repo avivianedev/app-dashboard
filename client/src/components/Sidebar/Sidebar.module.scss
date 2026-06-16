@@ -209,5 +209,39 @@
           visibility $transition-fast;
       }
     }
+
+    &.collapsed {
+      width: 100vw;
+      transition: width $transition-fast;
+      .logoContainer {
+        .logo {
+          .logoText {
+            display: flex;
+          }
+        }
+      }
+
+      .menuContainer {
+        width: 100%;
+        align-self: start;
+        overflow: hidden;
+        transition:
+          max-height $transition-fast,
+          opacity $transition-fast,
+          visibility $transition-fast;
+        .navList {
+          gap: 5px;
+          .navListItem {
+            width: 100vw;
+            display: flex;
+            align-items: center;
+
+            .navLink {
+              display: block;
+            }
+          }
+        }
+      }
+    }
   }
 }

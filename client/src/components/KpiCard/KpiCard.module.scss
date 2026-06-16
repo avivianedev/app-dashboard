@@ -1,15 +1,17 @@
 @use "../../styles/variables" as *;
 
 .kpiCardContainer {
-  width: 180px;
-  height: 184px;
-  padding: 20px;
+  width: 150px;
+  height: 150px;
+  padding: 15px;
   border-radius: 16px;
-  margin-top: 43px;
+  margin-top: 18px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  justify-content: center;
+  gap: 8px;
   cursor: pointer;
+  border: 1px solid $card-border;
 
   &:hover {
     transform: scale(1.1);
@@ -27,6 +29,9 @@
   }
   &.purple {
     background-color: $bg-card-4;
+  }
+  &.blue {
+    background-color: $bg-card-1;
   }
 
   .kpiIconContainer {
@@ -50,6 +55,9 @@
     &.purple {
       background-color: $color-icon-4;
     }
+    &.neutral {
+      background-color: #0b1e3d;
+    }
   }
 
   .kpiCardValue {
@@ -67,5 +75,12 @@
     font-size: 16px;
     line-height: 24px;
     color: $text-secondary;
+  }
+}
+
+@media (max-width: 1024px) {
+  .kpiCardContainer {
+    width: 40%;
+    height: auto;
   }
 }
