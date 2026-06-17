@@ -1,0 +1,79 @@
+.hero {
+  background: linear-gradient(135deg, #7b6ff0 0%, #5b4fd4 100%);
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.heroLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.heroTitle {
+  font-size: 20px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.heroMeta {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.heroStats {
+  display: flex;
+  gap: 0;
+}
+
+.heroStat {
+  padding: 0 24px;
+  border-left: 0.5px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+
+  &:first-child {
+    border-left: none;
+  }
+}
+
+.heroStatValue {
+  font-size: 22px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.heroStatLabel {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 2px;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.badgeOk {
+  background: rgba(46, 125, 50, 0.35);
+  color: #81c784;
+}
+
+.badgeWarn {
+  background: rgba(245, 124, 0, 0.35);
+  color: #ffb74d;
+}
+
+.badgeDanger {
+  background: rgba(229, 57, 53, 0.35);
+  color: #ef9a9a;
+}

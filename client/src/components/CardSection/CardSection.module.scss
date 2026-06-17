@@ -1,0 +1,54 @@
+@use "../../styles/variables" as *;
+
+.cardSection {
+  background-color: $card-bg;
+  padding: 22px;
+  border: 1px solid $card-border;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  transition: border-color 0.2s ease;
+  width: 100%;
+
+  .sectionTitle {
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 32px;
+    color: $text-primary;
+
+    &.white {
+      color: $text-on-dark;
+    }
+  }
+
+  .cardWrapper {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  &.purple {
+    background: linear-gradient(
+      to bottom,
+      $bg-gradient-top,
+      $bg-gradient-bottom
+    );
+  }
+
+  &.fluid {
+    min-width: 55vw;
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboardSection {
+    flex-wrap: wrap;
+    width: 90%;
+    margin: 0 auto;
+
+    .cardWrapper {
+      flex-wrap: wrap;
+    }
+  }
+}
