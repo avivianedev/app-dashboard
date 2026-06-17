@@ -2,6 +2,11 @@
   display: flex;
 }
 
+.appContainer main {
+  flex: 1;
+  min-width: 0; /* evita overflow em conteúdos grandes */
+}
+
 @media (max-width: 1024px) {
   .appContainer {
     flex-direction: column;
