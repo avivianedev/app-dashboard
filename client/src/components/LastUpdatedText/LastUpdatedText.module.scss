@@ -1,0 +1,13 @@
+.textLastUpdated {
+  padding-left: 3.2rem;
+  position: absolute;
+  top: 5.2rem;
+  color: $text-secondary;
+  font-style: italic;
+}
+
+@media (max-width: 1024px) {
+  .textLastUpdated {
+    visibility: hidden;
+  }
+}

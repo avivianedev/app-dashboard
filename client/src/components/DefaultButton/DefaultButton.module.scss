@@ -1,0 +1,21 @@
+@use "../../styles/variables" as *;
+
+.button {
+  cursor: pointer;
+  padding: 6px;
+  //height: 38px;
+  width: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  right: 5.2rem;
+  background-color: transparent;
+  border: 1px solid $sidebar-active-border;
+  opacity: 0.5;
+
+  &:hover {
+    border: 1px solid $text-primary;
+    transition: $transition-base;
+  }
+}

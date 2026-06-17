@@ -1,0 +1,37 @@
+.tableContainer {
+  margin-top: 2rem;
+  width: 100%;
+  color: $text-on-dark;
+  font-style: normal;
+
+  .thead {
+    background: $bg-gradient-bottom;
+    backdrop-filter: blur(12px); // O desfoque que dá o efeito de "vidro fosco"
+    -webkit-backdrop-filter: blur(12px); // Suporte para Safari
+    border: 1px solid $glass-border;
+    box-shadow: 0 8px 32px 0 $glass-shadow;
+
+    th {
+      text-transform: uppercase;
+    }
+  }
+
+  .tBody {
+    .tRow {
+      font-style: normal;
+      text-align: center;
+      font-size: 14px;
+      line-height: 32px;
+      cursor: pointer;
+      &:hover {
+        background: $bg-gradient-bottom;
+      }
+
+      .tData {
+        border-bottom: 0.5px solid $text-on-dark;
+        align-items: center;
+        text-transform: uppercase;
+      }
+    }
+  }
+}

@@ -21,14 +21,15 @@ type SidebarProps = {
 };
 
 export const Sidebar = ({ isSidebarCollapsed, onClick }: SidebarProps) => {
-  const [openMenu, setOpenMenu] = useState(false);
+  const [openMenuResponsive, setOpenMenuResponsive] = useState(false);
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     isActive ? `${style.navListItem} ${style.active}` : `${style.navListItem}`;
 
   const handleOpenMenuResponsive = () => {
-    setOpenMenu((prevState) => !prevState);
+    setOpenMenuResponsive((prevState) => !prevState);
   };
+
   return (
     <aside
       className={`${style.sidebarContainer} ${isSidebarCollapsed ? style.collapsed : ""}`}
@@ -37,7 +38,7 @@ export const Sidebar = ({ isSidebarCollapsed, onClick }: SidebarProps) => {
         <Logo colapse={isSidebarCollapsed} />
 
         <div className={style.containerMenuIcon}>
-          {openMenu ? (
+          {openMenuResponsive ? (
             <TfiClose onClick={handleOpenMenuResponsive} />
           ) : (
             <RxHamburgerMenu
@@ -67,7 +68,7 @@ export const Sidebar = ({ isSidebarCollapsed, onClick }: SidebarProps) => {
       <hr className={style.sidebarDivider} />
 
       <div
-        className={`${style.menuContainer} ${openMenu ? style.menuOpen : ""} `}
+        className={`${style.menuContainer} ${openMenuResponsive ? style.menuOpen : ""} `}
       >
         <ul className={style.navList}>
           <li className={""}>

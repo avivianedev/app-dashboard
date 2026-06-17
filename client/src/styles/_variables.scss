@@ -46,16 +46,21 @@ $card-padding: 1rem 1.25rem;
 
 $surface-secondary: #edf0f5; // fundo de linhas alternadas em tabelas, inputs
 
+// Gradiente do fundo (Fundo principal da imagem)
+$bg-gradient-top: #5e66f5; // Azul/roxo vivo do topo
+$bg-gradient-bottom: #474ee4; // Tom ligeiramente mais escuro da base
+
+// Cores dos elementos de texto e botão
+$color-white: #ffffff; // Usado no fundo do ícone, botão "Get Pro" e textos
+
+// Cores do texto dentro do botão e do ícone
+$color-text-button: #555df3; // O tom de azul/roxo usado no texto "Get Pro" e no ícone
+
 // -----------------------------------------------------------------------------
 // Tipografia
 // -----------------------------------------------------------------------------
 
-$font-family-base:
-  "Inter",
-  "Segoe UI",
-  system-ui,
-  -apple-system,
-  sans-serif;
+$font-family-base: "Poppins", sans-serif;
 
 // Tamanhos
 $font-size-xs: 11px; // metadados, timestamps, labels de seção
@@ -236,13 +241,19 @@ $shadow-main: 0px 20px 50px rgba(55, 69, 87, 0.1);
 $border-radius-lg: 16px;
 $transition-fast: 0.3s ease;
 
-.glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  border-radius: 8px;
-  padding: 20px;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  color: var(--color-neutral-white);
-  border: 1px solid var(--color-secondary-4);
-}
+$glass-blur: blur(10px);
+$glass-bg: rgba(255, 255, 255, 0.05);
+$glass-border: rgba(255, 255, 255, 0.15);
+
+$color-border-glass: #9a91fb;
+
+$glass-background: rgba(255, 255, 255, 0.06); // Fundo branco bem translúcido
+$glass-border: rgba(
+  255,
+  255,
+  255,
+  0.15
+); // Borda sutil para dar o reflexo do vidro
+$glass-shadow: rgba(0, 0, 0, 0.15); // Sombra suave para dar profundidade
+$text-white: #ffffff;
+$table-header-bg: rgba(255, 255, 255, 0.08);

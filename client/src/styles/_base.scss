@@ -24,4 +24,21 @@ a {
 
 main {
   flex-grow: 1;
+  overflow-y: auto;
+  height: 100vh;
+}
+
+.glass-card {
+  background: $glass-bg;
+  backdrop-filter: $glass-blur;
+  border: 1px solid $glass-border;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  color: var($text-on-dark);
+  border: 1px solid $color-border-glass;
+}
+
+.dabang-container {
+  background: linear-gradient(to bottom, $bg-gradient-top, $bg-gradient-bottom);
 }

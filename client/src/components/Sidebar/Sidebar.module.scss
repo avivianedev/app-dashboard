@@ -1,8 +1,9 @@
 @use "../../styles/variables" as *;
 
 .sidebarContainer {
-  width: 15%;
-  height: 100vh;
+  width: $sidebar-width;
+  //height: 100vh;
+  min-height: 100vh;
   background: $sidebar-bg;
   position: relative;
   transition: width $transition-fast;
@@ -56,22 +57,7 @@
         border-left: 4px solid transparent; //height: 40px;
         height: 42px;
 
-        &:hover {
-          padding: 10px;
-          background: $sidebar-bg-deep;
-          transition: background-color $transition-fast;
-          border-left: 4px solid $logo-badge-bg;
-
-          .iconList {
-            color: $logo-badge-bg;
-          }
-
-          .navLink {
-            font-weight: $font-weight-semibold;
-            color: $text-on-dark;
-          }
-        }
-
+        &:hover,
         &.active {
           padding: 10px;
           background: $sidebar-bg-deep;
@@ -134,8 +120,9 @@
         }
         .navListItem {
           border-left: none;
-          display: block;
+          display: flex;
           align-items: center;
+          justify-content: center;
 
           .navLink {
             display: none;
@@ -149,9 +136,14 @@
 @media (max-width: 1024px) {
   .sidebarContainer {
     width: 100%;
-    height: auto;
+    //height: auto;
+    min-height: auto;
     justify-content: space-between;
-    transition: width $transition-fast;
+    //transition: width $transition-fast;
+    transition:
+      max-height $transition-fast,
+      opacity $transition-fast,
+      visibility $transition-fast;
     position: relative;
 
     .logoContainer {
@@ -216,7 +208,7 @@
       .logoContainer {
         .logo {
           .logoText {
-            display: flex;
+            display: block;
           }
         }
       }
@@ -235,7 +227,7 @@
             width: 100vw;
             display: flex;
             align-items: center;
-
+            justify-content: flex-start;
             .navLink {
               display: block;
             }
