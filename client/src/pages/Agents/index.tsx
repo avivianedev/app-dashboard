@@ -1,10 +1,10 @@
 import { Container } from "../../components/Container";
-import { Title } from "../../components/Title";
+import { Heading } from "../../components/Heading";
 
 export const Agents = () => {
   return (
     <Container variantTitle="title">
-      <Title label="Agentes" />
+      <Heading label="Agentes" />
     </Container>
   );
 };
