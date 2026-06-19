@@ -18,11 +18,11 @@ const xLabels = [
 
 export default function SimpleBarChart() {
   return (
-    <Box sx={{ width: "100%", height: 300 }}>
+    <Box sx={{ width: "100%", height: 250 }}>
       <BarChart
         series={[
-          { data: openData, label: "abertos", id: "pvId" },
-          { data: closeData, label: "fechados", id: "uvId" },
+          { data: openData, label: "abertos", id: "pvId", color: "#2563EB" },
+          { data: closeData, label: "fechados", id: "uvId", color: "#93C5FD" },
         ]}
         xAxis={[{ data: xLabels, height: 28 }]}
         yAxis={[{ width: 30 }]}

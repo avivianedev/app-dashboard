@@ -1,13 +1,13 @@
+@use "../../styles/variables" as *;
+
 .textLastUpdated {
-  padding-left: 3.2rem;
-  position: absolute;
-  top: 5.2rem;
   color: $text-secondary;
   font-style: italic;
+  font-size: $font-size-sm;
 }
 
 @media (max-width: 1024px) {
   .textLastUpdated {
-    visibility: hidden;
+    font-size: $font-size-xs;
   }
 }

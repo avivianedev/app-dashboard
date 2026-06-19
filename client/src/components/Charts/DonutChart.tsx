@@ -8,7 +8,7 @@ const data = [
 const settings = {
   margin: { right: 5 },
   width: 200,
-  height: 200,
+  height: 250,
   hideLegend: true,
 };
 

@@ -6,7 +6,8 @@ interface CardSectionProps {
   children: ReactNode;
   background?: "default" | "purple";
   color?: "default" | "white";
-  minWidht?: "default" | "fluid";
+  minWidth?: "default" | "fluid";
+  display?: "flex" | "grid";
 }
 
 export const CardSection = ({
@@ -14,14 +15,15 @@ export const CardSection = ({
   children,
   color = "default",
   background = "default",
-  minWidht = "default",
+  minWidth = "default",
+  display = "flex",
 }: CardSectionProps) => {
   return (
     <div
-      className={`${style.cardSection} ${style[background]} ${style[minWidht]}`}
+      className={`${style.cardSection} ${style[background]} ${style[minWidth]}`}
     >
       <h2 className={`${style.sectionTitle} ${style[color]}`}>{label}</h2>
-      <div className={style.cardWrapper}>{children}</div>
+      <div className={`${style.cardWrapper} ${style[display]}`}>{children}</div>
     </div>
   );
 };

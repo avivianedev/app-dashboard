@@ -9,7 +9,7 @@
   .logoLetters {
     display: inline;
     background-color: $logo-badge-bg;
-    padding: 8px;
+    padding: $spacing-sm;
     color: $logo-badge-text;
     border-radius: 5px;
     font-weight: $font-weight-semibold;

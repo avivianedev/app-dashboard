@@ -1,16 +1,16 @@
 import { PieChart } from "@mui/x-charts/PieChart";
 
 const data = [
-  { label: "Windows", value: 400, color: "#e53935" },
-  { label: "VPN", value: 250, color: "#f9a825" },
-  { label: "Desbloqueio Login", value: 233, color: "#00C49F" },
-  { label: "Group D", value: 88, color: "#FF8042" },
-  { label: "Group D", value: 51, color: "#FF8042" },
+  { label: "Windows", value: 400, color: "#1E3A8A" },
+  { label: "VPN", value: 250, color: "#1D4ED8" },
+  { label: "Desbloqueio Login", value: 233, color: "#3B82F6" },
+  { label: "Group D", value: 88, color: "#93C5FD" },
+  { label: "Group D", value: 51, color: "#BFDBFE" },
 ];
 
 const settings = {
-  margin: { right: 5 },
-  width: 300,
+  margin: { right: 5, left: -20 },
+  width: 250,
   height: 250,
   hideLegend: true,
 };

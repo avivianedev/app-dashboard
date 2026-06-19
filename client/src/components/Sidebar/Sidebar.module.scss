@@ -52,14 +52,14 @@
         display: flex;
         align-items: center;
         cursor: pointer;
-        padding: 10px;
+        padding: $spacing-sm;
         gap: 10px;
         border-left: 4px solid transparent; //height: 40px;
         height: 42px;
 
         &:hover,
         &.active {
-          padding: 10px;
+          padding: $spacing-sm;
           background: $sidebar-bg-deep;
           transition: background-color $transition-fast;
           border-left: 4px solid $logo-badge-bg;
@@ -76,12 +76,12 @@
 
         .wrapperLink {
           display: flex;
-          gap: 24px;
+          gap: $spacing-xl;
           .navLink {
             display: flex;
             align-items: center;
-            font-weight: 400;
-            font-size: 16px;
+            font-weight: $font-weight-regular;
+            font-size: $spacing-lg;
             color: $sidebar-section-label;
             font-weight: $font-weight-semibold;
 

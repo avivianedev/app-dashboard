@@ -15,8 +15,8 @@ export const KpiCard = ({ value, title, icon, variant }: KpiCardProps) => {
         <div className={`${style.kpiIconContainer}  ${style[variant]}`}>
           {icon}
         </div>
-        <span className={style.kpiCardValue}>{value}</span>
         <span className={style.kpiTitle}>{title}</span>
+        <span className={style.kpiCardValue}>{value}</span>
       </div>
     </>
   );

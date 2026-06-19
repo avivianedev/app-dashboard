@@ -4,10 +4,10 @@ import { useDrawingArea } from "@mui/x-charts/hooks";
 import { styled } from "@mui/material/styles";
 
 const data = [
-  { value: 55, label: "Solicitação" },
-  { value: 21, label: "Incidente" },
-  { value: 15, label: "Mudança" },
-  { value: 20, label: "Atividade de mudança" },
+  { value: 55, label: "Solicitação", color: "#1E3A8A" },
+  { value: 21, label: "Incidente", color: "#2563EB" },
+  { value: 15, label: "Mudança", color: "#60A5FA" },
+  { value: 20, label: "Ativ. de mudança", color: "#BAE6FD" },
 ];
 
 const total = data
@@ -16,7 +16,7 @@ const total = data
 
 const size = {
   width: 200,
-  height: 200,
+  height: 250,
 };
 
 const StyledText = styled("text")(({ theme }) => ({
@@ -37,6 +37,10 @@ function PieCenterLabel({ children }: { children: React.ReactNode }) {
 
 export default function PieChartWithCenterLabel() {
   return (
+    // <PieChart series={[{ data, innerRadius: 80 }]} {...size}>
+    //   <PieCenterLabel>{total} Tickets</PieCenterLabel>
+    // </PieChart>
+
     <PieChart series={[{ data, innerRadius: 80 }]} {...size}>
       <PieCenterLabel>{total} Tickets</PieCenterLabel>
     </PieChart>

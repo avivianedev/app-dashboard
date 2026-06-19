@@ -5,7 +5,7 @@
   font-style: normal;
 
   .thead {
-    background: $bg-gradient-bottom;
+    //background: $bg-gradient-bottom;
     backdrop-filter: blur(12px); // O desfoque que dá o efeito de "vidro fosco"
     -webkit-backdrop-filter: blur(12px); // Suporte para Safari
     border: 1px solid $glass-border;
@@ -13,6 +13,9 @@
 
     th {
       text-transform: uppercase;
+      letter-spacing: 0.05rem;
+      font-size: 11px;
+      font-weight: 500;
     }
   }
 
@@ -20,9 +23,10 @@
     .tRow {
       font-style: normal;
       text-align: center;
-      font-size: 14px;
+      font-size: 13px;
       line-height: 32px;
       cursor: pointer;
+      font-weight: 400;
       &:hover {
         background: $bg-gradient-bottom;
       }
@@ -30,7 +34,7 @@
       .tData {
         border-bottom: 0.5px solid $text-on-dark;
         align-items: center;
-        text-transform: uppercase;
+        text-transform: capitalize;
       }
     }
   }

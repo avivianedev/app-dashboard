@@ -1,4 +1,4 @@
-import { Title } from "../../components/Title";
+import { Heading } from "../../components/Heading";
 import { CardSection } from "../../components/CardSection";
 import { KpiCard } from "../../components/KpiCard";
 import {
@@ -7,43 +7,41 @@ import {
   PhoneCall,
   PhoneOff,
   TicketPlus,
-  ClipboardList,
   SquareCheckBig,
-  Target,
   RotateCw,
   Clock1,
-  LoaderCircle,
+  Plus,
 } from "lucide-react";
 
 import { Container } from "../../components/Container";
 import { DefaultButton } from "../../components/DefaultButton";
-import DonutChart from "../../components/Charts/DonutChart";
 import PieChartComponent from "../../components/Charts/PieChart";
 import SimpleBarChart from "../../components/Charts/BarChart";
 import { Table } from "../../components/Table";
-import GaugeChart from "../../components/Charts/Gauge";
 import PieChartWithCenterLabel from "../../components/Charts/PieCenterLabel";
+import RadialBar from "../../components/Charts/RadialBar";
+import { PageHeader } from "../../components/PageHeader";
 
 const TELEPHONY_KPIS = [
   {
     id: "rec",
     label: "Recebidas",
     icon: <PhoneCall size={18} />,
-    color: "pink",
+    color: "blueNeutro",
     value: "27",
   },
   {
     id: "abd",
     label: "Abandonos",
     icon: <PhoneOff size={18} />,
-    color: "yellow",
+    color: "redNegative",
     value: "2%",
   },
   {
     id: "tme",
     label: "TME",
     icon: <Clock size={18} />,
-    color: "green",
+    color: "attention",
     value: "00:00:12",
   },
   {
@@ -68,12 +66,12 @@ const TICKETS_KPIS = [
     label: "Fechados",
     icon: <SquareCheckBig size={18} />,
     color: "neutral",
-    value: "2%",
+    value: "36",
   },
   {
     id: "andamento",
-    label: "Em andamento",
-    icon: <LoaderCircle size={18} />,
+    label: "Novo",
+    icon: <Plus size={18} />,
     color: "neutral",
     value: "5",
   },
@@ -90,10 +88,8 @@ export const Overview = () => {
   return (
     <>
       <Container variantTitle="title">
-        <Title label="Visão Geral" />
-        <DefaultButton icon={<RotateCw color="#0b1e3d" />}></DefaultButton>
+        <PageHeader />
       </Container>
-      {/* <LastUpdatedText /> */}
 
       <Container>
         <CardSection label="Chamados">
@@ -108,7 +104,7 @@ export const Overview = () => {
           ))}
         </CardSection>
 
-        <CardSection label="Ligações do dia">
+        <CardSection label="Telefonia">
           {TELEPHONY_KPIS.map((kpi) => (
             <KpiCard
               key={kpi.id}
@@ -122,21 +118,21 @@ export const Overview = () => {
       </Container>
 
       <Container>
-        <CardSection label="Top 5 Categorias do dia">
+        <CardSection label="Principais Categorias do dia">
           <PieChartComponent />
         </CardSection>
 
-        <CardSection label="Atividades dos Operadores" minWidht="fluid">
+        <CardSection label="Chamados por Operador" minWidth="fluid">
           <SimpleBarChart />
         </CardSection>
       </Container>
 
       <Container>
-        <CardSection label="Tickets abertos por tipo">
+        <CardSection label="Chamados por Tipo">
           <PieChartWithCenterLabel />
         </CardSection>
-        <CardSection label="Consolidado - SLA">
-          <DonutChart />
+        <CardSection label="Absorção N1">
+          <RadialBar />
         </CardSection>
         <CardSection
           label="Aging dos chamados - Incidentes"

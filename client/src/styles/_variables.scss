@@ -31,16 +31,13 @@ $logo-text-color: #ffffff;
 $logo-font-size: 15px;
 $logo-font-weight: 600;
 
-// Nota: se quiser manter o ciano original, substitua $logo-badge-bg por #00C8D7
-// e $logo-badge-text por #0B1E3D para garantir contraste.
-
 // -----------------------------------------------------------------------------
 // Área de conteúdo — Fundo & Superfícies
 // -----------------------------------------------------------------------------
 
 $page-bg: #f7f7f7; // fundo geral da página (fora dos cards)
 $card-bg: #ffffff; // fundo dos cards
-$card-border: #dde2ea; // borda dos cards
+$card-border: #b0b8c6; // borda dos cards
 $card-border-radius: 10px;
 $card-padding: 1rem 1.25rem;
 
@@ -78,6 +75,7 @@ $font-weight-semibold: 600; // reservado para o logo e destaques pontuais
 // Line-height
 $line-height-base: 1.5;
 $line-height-tight: 1.2;
+$line-height-large: 3.2;
 
 // Cores de texto (área de conteúdo)
 $text-primary: #1c2b3a; // títulos, valores de métrica
@@ -222,6 +220,31 @@ $color-icon-2: #ff947a;
 $color-icon-3: #3cd856;
 $color-icon-4: #bf83ff;
 
+// Ligações do dia — cards
+$recebidas-bg: #e8f1fb;
+$recebidas-icon-bg: #bfdbfe;
+$recebidas-icon: #1e40af;
+$recebidas-label: #0c447c;
+$recebidas-value: #1e40af;
+
+$abandonos-bg: #fee2e2;
+$abandonos-icon-bg: #fecaca;
+$abandonos-icon: #991b1b;
+$abandonos-label: #991b1b;
+$abandonos-value: #7f1d1d;
+
+$tme-bg: #fef3c7;
+$tme-icon-bg: #fde68a;
+$tme-icon: #92400e;
+$tme-label: #92400e;
+$tme-value: #78350f;
+
+$tma-bg: #d1fae5;
+$tma-icon-bg: #a7f3d0;
+$tma-icon: #065f46;
+$tma-label: #065f46;
+$tma-value: #064e3b;
+
 // -----------------------------------------------------------------------------
 // Sombras (uso mínimo — apenas onde necessário)
 // -----------------------------------------------------------------------------
@@ -238,7 +261,6 @@ $transition-base: 250ms ease;
 
 // Effects
 $shadow-main: 0px 20px 50px rgba(55, 69, 87, 0.1);
-$border-radius-lg: 16px;
 $transition-fast: 0.3s ease;
 
 $glass-blur: blur(10px);

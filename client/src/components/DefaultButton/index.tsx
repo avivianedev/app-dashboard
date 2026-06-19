@@ -1,13 +1,14 @@
+import { Button } from "@mui/material";
 import style from "./DefaultButton.module.scss";
 
 type DefaultButtonProps = {
   icon: React.ReactNode;
-} & React.ComponentProps<"button">;
+};
 
 export const DefaultButton = ({ icon, ...props }: DefaultButtonProps) => {
   return (
-    <button className={`${style.button} glass-card`} {...props}>
+    <Button variant="outlined" className={style.button} {...props}>
       {icon}
-    </button>
+    </Button>
   );
 };
