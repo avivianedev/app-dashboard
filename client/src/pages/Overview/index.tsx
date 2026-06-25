@@ -1,4 +1,4 @@
-import { Heading } from "../../components/Heading";
+import { useEffect, useState } from "react";
 import { CardSection } from "../../components/CardSection";
 import { KpiCard } from "../../components/KpiCard";
 import {
@@ -8,19 +8,20 @@ import {
   PhoneOff,
   TicketPlus,
   SquareCheckBig,
-  RotateCw,
   Clock1,
   Plus,
 } from "lucide-react";
 
 import { Container } from "../../components/Container";
-import { DefaultButton } from "../../components/DefaultButton";
 import PieChartComponent from "../../components/Charts/PieChart";
 import SimpleBarChart from "../../components/Charts/BarChart";
 import { Table } from "../../components/Table";
 import PieChartWithCenterLabel from "../../components/Charts/PieCenterLabel";
 import RadialBar from "../../components/Charts/RadialBar";
 import { PageHeader } from "../../components/PageHeader";
+import { fetchDailyTickets } from "../../services/ticketService";
+import type { DailyTickets } from "../../types/tickets";
+import { formattedDate } from "../../utils/formattedDate";
 
 const TELEPHONY_KPIS = [
   {
@@ -53,38 +54,83 @@ const TELEPHONY_KPIS = [
   },
 ];
 
-const TICKETS_KPIS = [
-  {
-    id: "abertos",
-    label: "Abertos",
-    icon: <TicketPlus size={18} />,
-    color: "neutral",
-    value: "27",
-  },
-  {
-    id: "fechados",
-    label: "Fechados",
-    icon: <SquareCheckBig size={18} />,
-    color: "neutral",
-    value: "36",
-  },
-  {
-    id: "andamento",
-    label: "Novo",
-    icon: <Plus size={18} />,
-    color: "neutral",
-    value: "5",
-  },
-  {
-    id: "Pendente",
-    label: "Pendentes",
-    icon: <Clock1 size={18} />,
-    color: "neutral",
-    value: "12",
-  },
-];
-
 export const Overview = () => {
+  const [tickets, setTicket] = useState<DailyTickets[]>([]);
+
+  useEffect(() => {
+    const getIncidente = async () => {
+      const retorno_api = await fetchDailyTickets();
+      setTicket(retorno_api);
+    };
+
+    getIncidente();
+  }, []);
+
+  const today = new Date();
+  const date_farmatted = today.toLocaleDateString("pt-BR");
+
+  const fechados = tickets
+    .filter((ticket) => {
+      if (ticket.data_encerramento) {
+        return formattedDate(ticket.data_encerramento) == date_farmatted;
+      }
+    })
+    .filter((ticket) => ticket.fila_responsavel == "SC - Service Desk")
+    .filter((ticket) => ticket.status == "Fechado");
+
+  const pendentes = tickets
+    .filter((ticket) => ticket.fila_responsavel == "SC - Service Desk")
+    .filter(
+      (ticket) =>
+        ticket.status == "Pendente fornecedor" ||
+        ticket.status == "Pendente" ||
+        ticket.status == "Pendente solicitante",
+    );
+
+  const novo = tickets
+    .filter((ticket) => ticket.fila_responsavel == "SC - Service Desk")
+    .filter((ticket) => ticket.status == "Novo");
+
+  const abertos = tickets.filter(
+    (ticket) => formattedDate(ticket.data_criacao) == date_farmatted,
+  );
+
+  const total_fechados = fechados.length;
+  const total_novo = novo.length;
+  const total_pendentes = pendentes.length;
+  const total_abertos = abertos.length;
+
+  const TICKETS_KPIS = [
+    {
+      id: "abertos",
+      label: "Abertos",
+      icon: <TicketPlus size={18} />,
+      color: "neutral",
+      value: total_abertos,
+    },
+    {
+      id: "fechados",
+      label: "Fechados",
+      icon: <SquareCheckBig size={18} />,
+      color: "neutral",
+      value: total_fechados,
+    },
+    {
+      id: "andamento",
+      label: "Novo",
+      icon: <Plus size={18} />,
+      color: "neutral",
+      value: total_novo,
+    },
+    {
+      id: "Pendente",
+      label: "Pendentes",
+      icon: <Clock1 size={18} />,
+      color: "neutral",
+      value: total_pendentes,
+    },
+  ];
+
   return (
     <>
       <Container variantTitle="title">
