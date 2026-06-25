@@ -1,5 +1,4 @@
 from operator import eq
-from app.services.topdesk_service import get_incidents
 from app.utils.date_helpers import transform_date
 
 
@@ -7,7 +6,7 @@ registro = [{'name': '', 'inc': 0, 'req': 0}]
 datas = []
 
 def count_tickets():    
-    tickets = get_incidents()
+    tickets = []
     grouped = {}  
 
     for t in tickets:        
@@ -41,7 +40,5 @@ def count_tickets():
 
 
 
-if __name__ == "__main__":
-    result = count_tickets()
-    print('Resultado:', result)
+
     

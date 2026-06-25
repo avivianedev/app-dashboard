@@ -1,6 +1,5 @@
 from flask import Blueprint, jsonify
-
-from app.services.topdesk_service import get_incidents
+from app.services.topdesk_service import get_daily_incidents
 
 
 tickets_bp = Blueprint('tickets', __name__) 
@@ -8,9 +7,9 @@ tickets_bp = Blueprint('tickets', __name__)
 
 @tickets_bp.route('/api/tickets', methods=['GET']) # type: ignore
 def get_tickets():
-    data = get_incidents()
+    data = get_daily_incidents()
 
-    if "error" in data:
+    if isinstance(data, dict) and "error" in data:
         return jsonify({"error": data["error"]}), 400
     
     return jsonify(data),200
