@@ -10,7 +10,7 @@ def format_range_date():
     return current_date.strftime('%Y-%m-%d'), end_date.strftime('%Y-%m-%d')
    
 
-def transform_date(date_str):      
+def transform_date(date_str):         
     try:
         date_obj = datetime.datetime.strptime(date_str, '%Y-%m-%dT%H:%M:%S.%f%z',)
         data_formatada = date_obj.astimezone(fuso_horario)
@@ -19,6 +19,14 @@ def transform_date(date_str):
     except Exception as e:
         print('Erro ao tranformar data', e)
     
+
+def transform_today_date():   
+    try:        
+        today = datetime.datetime.now()    
+        return today.strftime('%Y-%m-%d' )
+
+    except Exception as e:
+        print('Erro ao tranformar data', e) 
 
 
 def month_start_date():
