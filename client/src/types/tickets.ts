@@ -1,12 +1,13 @@
 export type DailyTickets = {
-  numero: string;
+  number: string;
   status: string;
-  criador_ficha: string | null;
-  data_criacao: string;
-  data_encerramento: string | null;
-  fila_responsavel: string;
-  categoria: string | null;
-  subcategoria: string | null;
-  solicitante: string;
-  origem: string;
+  createdBy: string | null;
+  creationDate: string;
+  completedDate: string | null;
+  operatorGroup: string;
+  operator: string | null;
+  category: string | null;
+  subcategory: string | null;
+  requester: string;
+  origin: string;
 };
