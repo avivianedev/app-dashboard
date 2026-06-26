@@ -19,8 +19,8 @@ export const Table = () => {
         </tr>
       </thead>
       <tbody className={style.tBody}>
-        {data.map((d) => (
-          <tr className={style.tRow}>
+        {data.map((d, index) => (
+          <tr className={style.tRow} key={index}>
             <td className={style.tData}>{d.ticket}</td>
             <td className={style.tData}>{d.description}</td>
             <td className={style.tData}>{d.time}</td>

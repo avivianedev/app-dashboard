@@ -1,12 +1,5 @@
 import { PieChart } from "@mui/x-charts/PieChart";
-
-const data = [
-  { label: "Windows", value: 400, color: "#1E3A8A" },
-  { label: "VPN", value: 250, color: "#1D4ED8" },
-  { label: "Desbloqueio Login", value: 233, color: "#3B82F6" },
-  { label: "Group D", value: 88, color: "#93C5FD" },
-  { label: "Group D", value: 51, color: "#BFDBFE" },
-];
+import { useTickets } from "../../hooks/useTickets";
 
 const settings = {
   margin: { right: 5, left: -20 },
@@ -16,6 +9,19 @@ const settings = {
 };
 
 export default function PieChartComponent() {
+  const { top5 } = useTickets();
+
+  const data =
+    top5.length > 0
+      ? [
+          { label: top5[0][0], value: top5[0][1], color: "#1E3A8A" },
+          { label: top5[1][0], value: top5[1][1], color: "#1D4ED8" },
+          { label: top5[2][0], value: top5[2][1], color: "#3B82F6" },
+          { label: top5[3][0], value: top5[3][1], color: "#93C5FD" },
+          { label: top5[4][0], value: top5[4][1], color: "#BFDBFE" },
+        ]
+      : [];
+
   return (
     <PieChart
       series={[

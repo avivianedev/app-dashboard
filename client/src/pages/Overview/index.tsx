@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { CardSection } from "../../components/CardSection";
 import { KpiCard } from "../../components/KpiCard";
 import {
@@ -19,9 +18,7 @@ import { Table } from "../../components/Table";
 import PieChartWithCenterLabel from "../../components/Charts/PieCenterLabel";
 import RadialBar from "../../components/Charts/RadialBar";
 import { PageHeader } from "../../components/PageHeader";
-import { fetchDailyTickets } from "../../services/ticketService";
-import type { DailyTickets } from "../../types/tickets";
-import { formattedDate } from "../../utils/formattedDate";
+import { useTickets } from "../../hooks/useTickets";
 
 const TELEPHONY_KPIS = [
   {
@@ -55,50 +52,14 @@ const TELEPHONY_KPIS = [
 ];
 
 export const Overview = () => {
-  const [tickets, setTicket] = useState<DailyTickets[]>([]);
-
-  useEffect(() => {
-    const getIncidente = async () => {
-      const retorno_api = await fetchDailyTickets();
-      setTicket(retorno_api);
-    };
-
-    getIncidente();
-  }, []);
-
-  const today = new Date();
-  const date_farmatted = today.toLocaleDateString("pt-BR");
-
-  const fechados = tickets
-    .filter((ticket) => {
-      if (ticket.data_encerramento) {
-        return formattedDate(ticket.data_encerramento) == date_farmatted;
-      }
-    })
-    .filter((ticket) => ticket.fila_responsavel == "SC - Service Desk")
-    .filter((ticket) => ticket.status == "Fechado");
-
-  const pendentes = tickets
-    .filter((ticket) => ticket.fila_responsavel == "SC - Service Desk")
-    .filter(
-      (ticket) =>
-        ticket.status == "Pendente fornecedor" ||
-        ticket.status == "Pendente" ||
-        ticket.status == "Pendente solicitante",
-    );
-
-  const novo = tickets
-    .filter((ticket) => ticket.fila_responsavel == "SC - Service Desk")
-    .filter((ticket) => ticket.status == "Novo");
-
-  const abertos = tickets.filter(
-    (ticket) => formattedDate(ticket.data_criacao) == date_farmatted,
-  );
-
-  const total_fechados = fechados.length;
-  const total_novo = novo.length;
-  const total_pendentes = pendentes.length;
-  const total_abertos = abertos.length;
+  const {
+    total_closed,
+    total_open,
+    total_pending,
+    total_new_tickets,
+    refresh,
+    isLoading,
+  } = useTickets();
 
   const TICKETS_KPIS = [
     {
@@ -106,35 +67,35 @@ export const Overview = () => {
       label: "Abertos",
       icon: <TicketPlus size={18} />,
       color: "neutral",
-      value: total_abertos,
+      value: total_open,
     },
     {
       id: "fechados",
       label: "Fechados",
       icon: <SquareCheckBig size={18} />,
       color: "neutral",
-      value: total_fechados,
+      value: total_closed,
     },
     {
       id: "andamento",
       label: "Novo",
       icon: <Plus size={18} />,
       color: "neutral",
-      value: total_novo,
+      value: total_new_tickets,
     },
     {
       id: "Pendente",
       label: "Pendentes",
       icon: <Clock1 size={18} />,
       color: "neutral",
-      value: total_pendentes,
+      value: total_pending,
     },
   ];
 
   return (
     <>
       <Container variantTitle="title">
-        <PageHeader />
+        <PageHeader onRefresh={refresh} isLoading={isLoading} />
       </Container>
 
       <Container>
@@ -144,7 +105,7 @@ export const Overview = () => {
               key={kpi.id}
               variant={kpi.color}
               icon={kpi.icon}
-              value={kpi.value}
+              value={kpi.value.toString()}
               title={kpi.label}
             />
           ))}
