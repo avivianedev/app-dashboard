@@ -1,7 +1,18 @@
 import style from "./LastUpdatedText.module.scss";
 
-export const LastUpdatedText = () => {
+type lastUpdatedTexProps = {
+  current_date?: string;
+  text: string;
+};
+
+export const LastUpdatedText = ({
+  current_date,
+  text,
+}: lastUpdatedTexProps) => {
   return (
-    <p className={style.textLastUpdated}>Atualizado em 12/06/2026 às 09:41</p>
+    <p className={style.textLastUpdated}>
+      {text}
+      {current_date}
+    </p>
   );
 };
