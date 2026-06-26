@@ -1,8 +1,7 @@
 import Box from "@mui/material/Box";
 import { BarChart } from "@mui/x-charts/BarChart";
+import { useTickets } from "../../hooks/useTickets";
 
-const openData = [10, 8, 15, 4, 7, 1, 5, 14, 2, 0];
-const closeData = [8, 7, 32, 4, 14, 0, 3, 11, 2, 0];
 const xLabels = [
   "Alexandre",
   "Cristiano",
@@ -16,7 +15,64 @@ const xLabels = [
   "Samuel",
 ];
 
+const operatorGroup = [
+  "Diego Fonseca",
+  "Marcos Teixeira",
+  "Pedro Ramos",
+  "Rafael Nunes",
+  "Bruno Cardoso",
+  "Thiago Barros",
+  "Felipe Moreira",
+  "Gustavo Pires",
+  "Vinicius Farias",
+  "Eduardo Vieira",
+];
+
 export default function SimpleBarChart() {
+  const { open, closed } = useTickets();
+
+  const dataOpen = open.reduce(
+    (acc, item) => {
+      const operatorName = item.createdBy;
+
+      if (!operatorName) return acc;
+      if (operatorGroup.includes(operatorName)) {
+        acc[operatorName] = (acc[operatorName] || 0) + 1;
+      }
+
+      return acc;
+    },
+
+    {} as Record<string, number>,
+  );
+
+  const dataClosed = closed.reduce(
+    (acc, item) => {
+      const operatorName = item.operator;
+      if (!operatorName) return acc;
+
+      if (operatorGroup.includes(operatorName)) {
+        acc[operatorName] = (acc[operatorName] || 0) + 1;
+      }
+
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
+
+  const listOpen: number[] = [];
+  const listClosed: number[] = [];
+
+  const openData = listOpen;
+  const closeData = listClosed;
+  for (const operator of operatorGroup) {
+    listOpen.push(dataOpen[operator] || 0);
+  }
+
+  for (const operator of operatorGroup) {
+    listClosed.push(dataClosed[operator] || 0);
+  }
+
   return (
     <Box sx={{ width: "100%", height: 250 }}>
       <BarChart
