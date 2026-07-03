@@ -20,7 +20,7 @@ export const CardSection = ({
 }: CardSectionProps) => {
   return (
     <div
-      className={`${style.cardSection} ${style[background]} ${style[minWidth]}`}
+      className={`${style.cardSection} ${style[background]} ${style[minWidth]} glass-card`}
     >
       <h2 className={`${style.sectionTitle} ${style[color]}`}>{label}</h2>
       <div className={`${style.cardWrapper} ${style[display]}`}>{children}</div>

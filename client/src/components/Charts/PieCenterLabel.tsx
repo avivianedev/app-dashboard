@@ -2,6 +2,7 @@ import * as React from "react";
 import { PieChart } from "@mui/x-charts/PieChart";
 import { useDrawingArea } from "@mui/x-charts/hooks";
 import { styled } from "@mui/material/styles";
+import { useTheme } from "../../contexts/ThemeContext";
 
 const data = [
   { value: 55, label: "Solicitação", color: "#1E3A8A" },
@@ -19,29 +20,40 @@ const size = {
   height: 250,
 };
 
-const StyledText = styled("text")(({ theme }) => ({
-  fill: theme.palette.text.primary,
+const StyledText = styled("text")(() => ({
   textAnchor: "middle",
   dominantBaseline: "central",
   fontSize: 20,
 }));
 
 function PieCenterLabel({ children }: { children: React.ReactNode }) {
+  const { isDark } = useTheme();
   const { width, height, left, top } = useDrawingArea();
   return (
-    <StyledText x={left + width / 2} y={top + height / 2}>
+    <StyledText
+      x={left + width / 2}
+      y={top + height / 2}
+      fill={isDark ? "rgba(250, 250, 250, 0.87)" : "rgba(0, 0, 0, 0.87)"}
+    >
       {children}
     </StyledText>
   );
 }
 
 export default function PieChartWithCenterLabel() {
+  const { isDark } = useTheme();
   return (
-    // <PieChart series={[{ data, innerRadius: 80 }]} {...size}>
-    //   <PieCenterLabel>{total} Tickets</PieCenterLabel>
-    // </PieChart>
-
-    <PieChart series={[{ data, innerRadius: 80 }]} {...size}>
+    <PieChart
+      slotProps={{
+        legend: {
+          sx: {
+            color: isDark ? "#ffffff" : "#000000",
+          },
+        },
+      }}
+      series={[{ data, innerRadius: 80 }]}
+      {...size}
+    >
       <PieCenterLabel>{total} Tickets</PieCenterLabel>
     </PieChart>
   );

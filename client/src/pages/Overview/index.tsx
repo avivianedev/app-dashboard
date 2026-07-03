@@ -20,37 +20,6 @@ import RadialBar from "../../components/Charts/RadialBar";
 import { PageHeader } from "../../components/PageHeader";
 import { useTickets } from "../../hooks/useTickets";
 
-const TELEPHONY_KPIS = [
-  {
-    id: "rec",
-    label: "Recebidas",
-    icon: <PhoneCall size={18} />,
-    color: "blueNeutro",
-    value: "27",
-  },
-  {
-    id: "abd",
-    label: "Abandonos",
-    icon: <PhoneOff size={18} />,
-    color: "redNegative",
-    value: "2%",
-  },
-  {
-    id: "tme",
-    label: "TME",
-    icon: <Clock size={18} />,
-    color: "attention",
-    value: "00:00:12",
-  },
-  {
-    id: "tma",
-    label: "TMA",
-    icon: <UserCheck size={18} />,
-    color: "purple",
-    value: "00:00:12",
-  },
-];
-
 export const Overview = () => {
   const {
     total_closed,
@@ -65,30 +34,61 @@ export const Overview = () => {
     {
       id: "abertos",
       label: "Abertos",
-      icon: <TicketPlus size={18} />,
+      icon: <TicketPlus size={18} className="icon-ticket" />,
       color: "neutral",
       value: total_open,
     },
     {
       id: "fechados",
       label: "Fechados",
-      icon: <SquareCheckBig size={18} />,
+      icon: <SquareCheckBig size={18} className="icon-ticket" />,
       color: "neutral",
       value: total_closed,
     },
     {
       id: "andamento",
       label: "Novo",
-      icon: <Plus size={18} />,
+      icon: <Plus size={18} className="icon-ticket" />,
       color: "neutral",
       value: total_new_tickets,
     },
     {
       id: "Pendente",
       label: "Pendentes",
-      icon: <Clock1 size={18} />,
+      icon: <Clock1 size={18} className="icon-ticket" />,
       color: "neutral",
       value: total_pending,
+    },
+  ];
+
+  const TELEPHONY_KPIS = [
+    {
+      id: "rec",
+      label: "Recebidas",
+      icon: <PhoneCall size={18} className="icon-phone color1" />,
+      color: "blueNeutro",
+      value: "27",
+    },
+    {
+      id: "abd",
+      label: "Abandonos",
+      icon: <PhoneOff size={18} className="icon-phone color2" />,
+      color: "redNegative",
+      value: "2%",
+    },
+    {
+      id: "tme",
+      label: "TME",
+      icon: <Clock size={18} className="icon-phone color3" />,
+      color: "attention",
+      value: "00:00:12",
+    },
+    {
+      id: "tma",
+      label: "TMA",
+      icon: <UserCheck size={18} className="icon-phone color4" />,
+      color: "purple",
+      value: "00:00:12",
     },
   ];
 
