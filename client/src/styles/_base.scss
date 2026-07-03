@@ -8,8 +8,8 @@
 
 body {
   font-family: $font-family-base;
-  background-color: $page-bg;
-  color: $text-primary;
+  background-color: var(--page-bg);
+  color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -28,17 +28,114 @@ main {
   height: 100vh;
 }
 
-.glass-card {
-  background: $glass-bg;
-  backdrop-filter: $glass-blur;
-  border: 1px solid $glass-border;
-  border-radius: 8px;
-  padding: 20px;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  color: var($text-on-dark);
-  border: 1px solid $color-border-glass;
-}
-
 .dabang-container {
   background: linear-gradient(to bottom, $bg-gradient-top, $bg-gradient-bottom);
+}
+
+:root {
+  --page-bg: #f7f7f7;
+  --card-bg: #ffffff;
+  --card-border: #b0b8c6;
+  --text-primary: #1c2b3a;
+  --text-secondary: #4a5568;
+  --text-muted: #6b7a90;
+  --surface-secondary: #edf0f5;
+  --sidebar-bg: #0b1e3d;
+  --sidebar-section-label: rgba(255, 255, 255, 0.25);
+  --sidebar-bg-deep: #1a3557;
+  --logo-badge-bg: #4a89b8;
+  --text-on-dark: var(--card-bg);
+
+  --bg-card-1: #e8f1fb;
+  --bg-card-2: #ffe2e5;
+  --bg-card-3: #fff4dd;
+  --bg-card-4: #f3e8ff;
+
+  --color-bg-icon-1: #c0daff;
+  --color-bg-icon-2: #fdcacc;
+  --color-bg-icon-3: #fee78c;
+  --color-bg-icon-4: #bf83ff;
+  --color-bg-neutral-card: #0b1e3d;
+  --color--icon-1: #ffffff;
+  --color--icon-2: #ffffff;
+  --color--icon-3: #ffffff;
+  --color--icon-4: #ffffff;
+}
+
+// // KPI Cards Backgrounds (Pastel)
+// $bg-card-1: #ffe2e5;
+// $bg-card-2: #fff4de;
+// $bg-card-3: #d7f6e2;
+// $bg-card-4: #f3e8ff;
+
+[data-theme="dark"] {
+  --page-bg: #080f25;
+
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-on-dark: #000000;
+
+  --surface-secondary: #162032;
+
+  --sidebar-bg: #080f25;
+  --sidebar-section-label: var(--text-primary);
+  --sidebar-bg-deep: linear-gradient(135deg, #4338ca, #7c3aed);
+
+  --logo-badge-bg: #ffffff;
+
+  --card-bg: #1a2636;
+  --card-border: #2e3f54;
+
+  --bg-card-1: transparent;
+  --bg-card-2: transparent;
+  --bg-card-3: transparent;
+  --bg-card-4: transparent;
+
+  --color-bg-icon-1: transparent;
+  --color-bg-icon-2: transparent;
+  --color-bg-icon-3: transparent;
+  --color-bg-icon-4: transparent;
+  --color-bg-neutral-card: #4a89b8;
+
+  --color-icon: #ffffff;
+
+  // KPI Icons Colors (Vibrant)
+  --color-icon-1: #57c3ff;
+  --color-icon-2: #ff947a;
+  --color-icon-3: rgb(253, 181, 42);
+  --color-icon-4: #bf83ff;
+
+  .glass-card {
+    position: relative;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    color: var($text-on-dark);
+    border: 1px solid #2e3f54;
+
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      0 4px 30px rgba(0, 0, 0, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08); // reflexo no topo
+  }
+}
+
+.icon-phone {
+  color: #ffffff;
+  [data-theme="dark"] & {
+    &.color1 {
+      color: var(--color-icon-1);
+    }
+    &.color2 {
+      color: var(--color-icon-2);
+    }
+    &.color3 {
+      color: var(--color-icon-3);
+    }
+    &.color4 {
+      color: var(--color-icon-4);
+    }
+  }
 }

@@ -1,9 +1,10 @@
-import { useState } from "react";
 import { Sidebar } from "./components/Sidebar";
 
 import "./App.css";
 import { MainRouter } from "./routers/router";
 import { BrowserRouter } from "react-router";
+import { useState } from "react";
+import { ThemeProvider } from "./contexts/ThemeProvider";
 
 function App() {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
@@ -13,17 +14,19 @@ function App() {
   };
 
   return (
-    <BrowserRouter>
-      <div className="appContainer">
-        <Sidebar
-          onClick={toggleSidebar}
-          isSidebarCollapsed={isSidebarCollapsed}
-        />
-        <main>
-          <MainRouter />
-        </main>
-      </div>
-    </BrowserRouter>
+    <ThemeProvider>
+      <BrowserRouter>
+        <div className="appContainer">
+          <Sidebar
+            onClick={toggleSidebar}
+            isSidebarCollapsed={isSidebarCollapsed}
+          />
+          <main>
+            <MainRouter />
+          </main>
+        </div>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }
 

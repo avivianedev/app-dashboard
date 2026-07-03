@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import { BarChart } from "@mui/x-charts/BarChart";
 import { useTickets } from "../../hooks/useTickets";
+import { useTheme } from "../../contexts/ThemeContext";
 
 const xLabels = [
   "Alexandre",
@@ -30,6 +31,7 @@ const operatorGroup = [
 
 export default function SimpleBarChart() {
   const { open, closed } = useTickets();
+  const { isDark } = useTheme();
 
   const dataOpen = open.reduce(
     (acc, item) => {
@@ -76,12 +78,34 @@ export default function SimpleBarChart() {
   return (
     <Box sx={{ width: "100%", height: 250 }}>
       <BarChart
+        slotProps={{
+          legend: {
+            sx: {
+              color: isDark ? "#ffffff" : "#000000",
+            },
+          },
+        }}
         series={[
           { data: openData, label: "abertos", id: "pvId", color: "#2563EB" },
           { data: closeData, label: "fechados", id: "uvId", color: "#93C5FD" },
         ]}
-        xAxis={[{ data: xLabels, height: 28 }]}
-        yAxis={[{ width: 30 }]}
+        xAxis={[
+          {
+            data: xLabels,
+            height: 28,
+            tickLabelStyle: {
+              fill: isDark ? "#e2e8f0" : "#1c2b3a",
+            },
+          },
+        ]}
+        yAxis={[
+          {
+            width: 30,
+            tickLabelStyle: {
+              fill: isDark ? "#e2e8f0" : "#1c2b3a",
+            },
+          },
+        ]}
       />
     </Box>
   );

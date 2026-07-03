@@ -1,15 +1,16 @@
 import { PieChart } from "@mui/x-charts/PieChart";
 import { useTickets } from "../../hooks/useTickets";
-
-const settings = {
-  margin: { right: 5, left: -20 },
-  width: 250,
-  height: 250,
-  hideLegend: true,
-};
+import { useTheme } from "../../contexts/ThemeContext";
 
 export default function PieChartComponent() {
   const { top5 } = useTickets();
+  const { isDark } = useTheme();
+
+  const settings = {
+    margin: { right: 5, left: -20 },
+    width: 250,
+    height: 250,
+  };
 
   const data =
     top5.length > 0
@@ -24,6 +25,13 @@ export default function PieChartComponent() {
 
   return (
     <PieChart
+      slotProps={{
+        legend: {
+          sx: {
+            color: isDark ? "#ffffff" : "#000000",
+          },
+        },
+      }}
       series={[
         {
           data: data,
@@ -33,12 +41,13 @@ export default function PieChartComponent() {
           cornerRadius: 5,
           startAngle: -45,
           endAngle: 225,
-          cx: 150,
-          cy: 120,
+          cx: 125,
+          cy: 125,
         },
       ]}
       {...settings}
       hideLegend={false}
+      sx={{ overflow: "hidden" }}
     />
   );
 }

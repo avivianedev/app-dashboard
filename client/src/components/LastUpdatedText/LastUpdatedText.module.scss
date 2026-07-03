@@ -1,7 +1,7 @@
 @use "../../styles/variables" as *;
 
 .textLastUpdated {
-  color: $text-secondary;
+  color: var(--text-secondary);
   font-style: italic;
   font-size: $font-size-sm;
 }

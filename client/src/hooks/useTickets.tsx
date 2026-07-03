@@ -9,8 +9,8 @@ export const useTickets = () => {
   const [isLoading, setisLoading] = useState(false);
 
   const loadTickets = async () => {
-    setisLoading(true);
     try {
+      setisLoading(true);
       const response = await fetchDailyTickets();
       if (response.length > 0) {
         const newDate = new Date().toLocaleString();
@@ -21,8 +21,10 @@ export const useTickets = () => {
       }
     } catch (error) {
       console.log("Erro ao conectar a API", error);
+
       return false;
     }
+    setisLoading(false);
   };
 
   const refresh = async () => {

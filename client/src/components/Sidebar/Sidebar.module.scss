@@ -4,12 +4,12 @@
   width: $sidebar-width;
   //height: 100vh;
   min-height: 100vh;
-  background: $sidebar-bg;
+  background: var(--sidebar-bg);
   position: relative;
   transition: width $transition-fast;
   display: flex;
   flex-direction: column;
-  color: $sidebar-section-label;
+  color: var(--sidebar-section-label);
 
   .logoContainer {
     display: flex;
@@ -60,12 +60,12 @@
         &:hover,
         &.active {
           padding: $spacing-sm;
-          background: $sidebar-bg-deep;
+          background: var(--sidebar-bg-deep);
           transition: background-color $transition-fast;
           border-left: 4px solid $logo-badge-bg;
 
           .iconList {
-            color: $logo-badge-bg;
+            color: var(--logo-badge-bg);
           }
 
           .navLink {
