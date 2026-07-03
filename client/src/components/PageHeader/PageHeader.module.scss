@@ -1,8 +1,16 @@
+@use "../../styles/variables" as *;
+
 .hero {
   width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+
+  .headerActions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
 }
 
 .heroLeft {

@@ -5,9 +5,9 @@
   font-weight: $font-weight-semibold;
   font-size: $font-size-xl;
   line-height: $line-height-base;
-  color: $text-primary;
+  color: var(--text-primary);
 
   &.white {
-    color: $text-on-dark;
+    color: var(--text-on-dark);
   }
 }
