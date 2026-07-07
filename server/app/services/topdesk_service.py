@@ -37,15 +37,18 @@ def get_daily_incidents():
         resultados = [
     {       "number": ticket.get("number"), 
             "status": ticket.get("processingStatus").get("name"),
-            "creationDate" : transform_date(ticket.get('creationDate')),
-            "completedDate": transform_date(ticket.get('completedDate')) if ticket.get('completedDate') else None,
+            "creationDate" : (ticket.get('creationDate')),
+            "completedDate":(ticket.get('completedDate')) if ticket.get('completedDate') else None,
             "createdBy" : (ticket.get('creator') or {} ).get("name"),
             "operatorGroup" : (ticket.get('operatorGroup') or {}).get("name"),
             "operator" : (ticket.get('operator') or {}).get("name"),
             "category" : (ticket.get('category') or {}).get("name"),
             "subcategory" : (ticket.get('subcategory') or {}).get("name"),
             "requester" : (ticket.get('caller') or {}).get('dynamicName'),
-            "origin": (ticket.get('entryType') or {}).get("name")        
+            "origin": (ticket.get('entryType') or {}).get("name"),
+            "callType": (ticket.get('callType') or {}).get("name"),    
+            "sla_target" : (ticket.get('sla') or {}).get('targetDate') if ticket.get('targetDate') else None
+           
      }
     for ticket in response]     
         
