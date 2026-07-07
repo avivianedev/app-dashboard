@@ -16,14 +16,13 @@ export const CardSection = ({
   color = "default",
   background = "default",
   minWidth = "default",
-  display = "flex",
 }: CardSectionProps) => {
   return (
     <div
       className={`${style.cardSection} ${style[background]} ${style[minWidth]} glass-card`}
     >
       <h2 className={`${style.sectionTitle} ${style[color]}`}>{label}</h2>
-      <div className={`${style.cardWrapper} ${style[display]}`}>{children}</div>
+      <div className={`${style.cardWrapper}`}> {children}</div>
     </div>
   );
 };

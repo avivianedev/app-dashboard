@@ -6,9 +6,16 @@ interface KpiCardProps {
   title: string;
   icon: ReactNode;
   variant: string;
+  footer?: ReactNode;
 }
 
-export const KpiCard = ({ value, title, icon, variant }: KpiCardProps) => {
+export const KpiCard = ({
+  value,
+  title,
+  icon,
+  variant,
+  footer,
+}: KpiCardProps) => {
   return (
     <>
       <div className={`${style.kpiCardContainer} ${style[variant]}`}>
@@ -17,6 +24,7 @@ export const KpiCard = ({ value, title, icon, variant }: KpiCardProps) => {
         </div>
         <span className={style.kpiTitle}>{title}</span>
         <span className={style.kpiCardValue}>{value}</span>
+        <div className={style.footer}>{footer}</div>
       </div>
     </>
   );

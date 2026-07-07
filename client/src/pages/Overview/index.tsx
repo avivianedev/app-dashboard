@@ -7,8 +7,8 @@ import {
   PhoneOff,
   TicketPlus,
   SquareCheckBig,
-  Clock1,
   Plus,
+  AlertTriangle,
 } from "lucide-react";
 
 import { Container } from "../../components/Container";
@@ -21,14 +21,8 @@ import { PageHeader } from "../../components/PageHeader";
 import { useTickets } from "../../hooks/useTickets";
 
 export const Overview = () => {
-  const {
-    total_closed,
-    total_open,
-    total_pending,
-    total_new_tickets,
-    refresh,
-    isLoading,
-  } = useTickets();
+  const { sla_at_risk, refresh, isLoading, open, closed, new_ticket } =
+    useTickets();
 
   const TICKETS_KPIS = [
     {
@@ -36,28 +30,28 @@ export const Overview = () => {
       label: "Abertos",
       icon: <TicketPlus size={18} className="icon-ticket" />,
       color: "neutral",
-      value: total_open,
+      value: open.length,
     },
     {
       id: "fechados",
       label: "Fechados",
       icon: <SquareCheckBig size={18} className="icon-ticket" />,
       color: "neutral",
-      value: total_closed,
+      value: closed.length,
     },
     {
       id: "andamento",
       label: "Novo",
       icon: <Plus size={18} className="icon-ticket" />,
       color: "neutral",
-      value: total_new_tickets,
+      value: new_ticket.length,
     },
     {
-      id: "Pendente",
-      label: "Pendentes",
-      icon: <Clock1 size={18} className="icon-ticket" />,
+      id: "Sla",
+      label: "SLA em Risco",
+      icon: <AlertTriangle size={18} className="icon-ticket" />,
       color: "neutral",
-      value: total_pending,
+      value: sla_at_risk.length,
     },
   ];
 
