@@ -86,8 +86,20 @@ export default function SimpleBarChart() {
           },
         }}
         series={[
-          { data: openData, label: "abertos", id: "pvId", color: "#2563EB" },
-          { data: closeData, label: "fechados", id: "uvId", color: "#93C5FD" },
+          {
+            data: openData,
+            label: "abertos",
+            id: "pvId",
+            color: "#2563EB",
+            barLabel: "value",
+          },
+          {
+            data: closeData,
+            label: "fechados",
+            id: "uvId",
+            color: "#93C5FD",
+            barLabel: "value",
+          },
         ]}
         xAxis={[
           {

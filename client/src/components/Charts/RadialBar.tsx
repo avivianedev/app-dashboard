@@ -1,6 +1,5 @@
 import ReactApexChart from "react-apexcharts";
 import { useTheme } from "../../contexts/ThemeContext";
-import "./Chart.module.scss";
 
 const RadialBar = () => {
   const { isDark } = useTheme();
