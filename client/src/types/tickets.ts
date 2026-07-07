@@ -10,4 +10,6 @@ export type DailyTickets = {
   subcategory: string | null;
   requester: string;
   origin: string;
+  callType: string;
+  sla_target: string | null;
 };
