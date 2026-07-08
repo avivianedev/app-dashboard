@@ -2,6 +2,7 @@ from datetime import date
 import datetime
 from tarfile import NUL
 import time
+from urllib import response
 
 import requests
 from requests.auth import HTTPBasicAuth
@@ -109,3 +110,96 @@ def get_monthly_incidents():
         print(f"Erro inesperado: {err}")
         return {"error": "Ocorreu um erro interno no servidor"}
 
+
+
+def get_operatorChangeActivities():
+    try:
+        url = "https://suaempresa.topdesk.net/tas/api/operatorChangeActivities"
+        current_date = f'{transform_today_date()}T00:00:00Z' 
+
+        query_params = {
+           'query': f'startDate=ge={current_date}',            
+           'pageSize' : 5000,            
+        }  
+
+       
+        r = requests.get(url, params=query_params, auth=basic, timeout=10)  
+        r.raise_for_status()
+        response = r.json()    
+        
+        resultados = [
+    {       "number": ticket.get("number"), 
+            "status": ticket.get("processingStatus"),
+            "creationDate" : ticket.get('creationDate'),
+            "completedDate":ticket.get('finalDate') if ticket.get('finalDate') else None,            
+            "operatorGroup" : (ticket.get('assignee') or {}).get("groupName"),
+            "operator" : (ticket.get('assignee') or {}).get("name"),
+            "category" : ticket.get('briefDescription'),     
+            
+     }
+    for ticket in response["results"]]   
+        return resultados
+
+    except requests.exceptions.HTTPError as http_err:
+        print(f"Erro HTTP: {http_err}")
+        return {"error": "Falha na autenticação ou URL inválida"}
+        
+    except requests.exceptions.ConnectionError:
+        print("Erro de Conexão: O servidor está offline?")
+        return {"error": "Não foi possível conectar ao TOPdesk"}
+    except Exception as err:
+        print(f"Erro inesperado: {err}")
+        return {"error": "Ocorreu um erro interno no servidor"}
+    
+def get_operatorChanges():
+    try:
+        url = "https://suaempresa.topdesk.net/tas/api/operatorChanges/"
+        current_date = f'{transform_today_date()}T00:00:00Z' 
+
+        query_params = {
+           'query': f'creationDate=ge={current_date}',            
+           'pageSize' : 5000,            
+        }  
+
+       
+        r = requests.get(url, params=query_params, auth=basic, timeout=10)  
+        r.raise_for_status()
+        response = r.json()    
+        
+        resultados = [
+    {       "number": ticket.get("number"), 
+            "status": ticket.get("processingStatus"),
+            "creationDate" : ticket.get('creationDate'),
+            "completedDate":ticket.get('finalDate') if ticket.get('finalDate') else None,            
+            "operatorGroup" : (ticket.get('assignee') or {}).get("groupName"),
+            "operator" : (ticket.get('assignee') or {}).get("name"),
+            "category" : ticket.get('briefDescription'),     
+            
+     }
+    for ticket in response["results"]]   
+        return resultados
+
+    except requests.exceptions.HTTPError as http_err:
+        print(f"Erro HTTP: {http_err}")
+        return {"error": "Falha na autenticação ou URL inválida"}
+        
+    except requests.exceptions.ConnectionError:
+        print("Erro de Conexão: O servidor está offline?")
+        return {"error": "Não foi possível conectar ao TOPdesk"}
+    except Exception as err:
+        print(f"Erro inesperado: {err}")
+        return {"error": "Ocorreu um erro interno no servidor"}
+
+def get_tickets_by_type():
+    operatorChangeActivities = get_operatorChangeActivities()
+    operatorChange = get_operatorChanges()
+    incidents = get_daily_incidents()
+
+
+    return {
+        "operatorChangeActivities" : len(operatorChangeActivities),
+        "operatorChange" : len(operatorChange),
+        "incidents" : len([t for t in incidents if t['callType'] == "Incidente"]), # type: ignore
+        "request": len([t for t in incidents if t["callType"] == "Solicitação"]), # type: ignore
+
+    }
