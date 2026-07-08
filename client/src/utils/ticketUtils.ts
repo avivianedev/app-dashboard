@@ -1,17 +1,16 @@
-import type { DailyTickets } from "../types/tickets";
+import { FIELD_OPERATOR_GROUPS } from "../constants/operatorGroups";
+import type { Tickets } from "../types/tickets";
 import { isoToDateBR } from "./formattedDate";
 
 const today_formatted = new Date().toLocaleDateString("pt-BR");
 
-console.log("today_formatted", today_formatted);
-
-export const getOpenTickets = (tickets: DailyTickets[]) => {
+export const getOpenTickets = (tickets: Tickets[]) => {
   return tickets.filter((ticket) => {
     return isoToDateBR(ticket.creationDate) == today_formatted;
   });
 };
 
-export const getClosedTickets = (tickets: DailyTickets[]) => {
+export const getClosedTicketsBySD = (tickets: Tickets[]) => {
   return tickets
     .filter((ticket) => {
       if (ticket.completedDate) {
@@ -22,13 +21,23 @@ export const getClosedTickets = (tickets: DailyTickets[]) => {
     .filter((ticket) => ticket.status == "Fechado");
 };
 
-export const getNewTickets = (tickets: DailyTickets[]) => {
+export const getClosedTickets = (tickets: Tickets[]) => {
+  return tickets
+    .filter((ticket) => {
+      if (ticket.completedDate) {
+        return isoToDateBR(ticket.completedDate) == today_formatted;
+      }
+    })
+    .filter((ticket) => ticket.status == "Fechado");
+};
+
+export const getNewTickets = (tickets: Tickets[]) => {
   return tickets
     .filter((ticket) => ticket.operatorGroup == "SC - Service Desk")
     .filter((ticket) => ticket.status == "Novo");
 };
 
-export const getPendingTickets = (tickets: DailyTickets[]) => {
+export const getPendingTickets = (tickets: Tickets[]) => {
   return tickets
     .filter((ticket) => ticket.operatorGroup == "SC - Service Desk")
     .filter(
@@ -39,7 +48,7 @@ export const getPendingTickets = (tickets: DailyTickets[]) => {
     );
 };
 
-export const getCategoryCounts = (openTickets: DailyTickets[]) => {
+export const getCategoryCounts = (openTickets: Tickets[]) => {
   return openTickets.reduce(
     (acc, ticket) => {
       const category = ticket.subcategory;
@@ -51,7 +60,7 @@ export const getCategoryCounts = (openTickets: DailyTickets[]) => {
   );
 };
 
-export const getSlaAtRiskTickets = (openTickets: DailyTickets[]) => {
+export const getSlaAtRiskTickets = (openTickets: Tickets[]) => {
   return openTickets
     .filter((ticket) => ticket.status === "Novo")
     .filter((ticket) => {
@@ -65,4 +74,12 @@ export const getSlaAtRiskTickets = (openTickets: DailyTickets[]) => {
         }
       }
     });
+};
+
+const listOperatorGroup = FIELD_OPERATOR_GROUPS;
+
+export const getClosedTicketsByField = (closed: Tickets[]) => {
+  return closed.filter((ticket) =>
+    listOperatorGroup.includes(ticket.operatorGroup),
+  );
 };
