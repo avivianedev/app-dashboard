@@ -21,8 +21,17 @@ import { PageHeader } from "../../components/PageHeader";
 import { useTickets } from "../../hooks/useTickets";
 
 export const Overview = () => {
-  const { sla_at_risk, refresh, isLoading, open, closed, new_ticket } =
-    useTickets();
+  const {
+    sla_at_risk,
+    refresh,
+    isLoading,
+    open,
+    new_ticket,
+    top5,
+    callType,
+    closedBySD,
+    closedByField,
+  } = useTickets();
 
   const TICKETS_KPIS = [
     {
@@ -37,7 +46,7 @@ export const Overview = () => {
       label: "Fechados",
       icon: <SquareCheckBig size={18} className="icon-ticket" />,
       color: "neutral",
-      value: closed.length,
+      value: closedBySD.length,
     },
     {
       id: "andamento",
@@ -120,20 +129,20 @@ export const Overview = () => {
 
       <Container>
         <CardSection label="Principais Categorias do dia">
-          <PieChartComponent />
+          <PieChartComponent data={top5} />
         </CardSection>
 
         <CardSection label="Chamados por Operador" minWidth="fluid">
-          <SimpleBarChart />
+          <SimpleBarChart dataOpen={open} dataClosed={closedBySD} />
         </CardSection>
       </Container>
 
       <Container>
         <CardSection label="Chamados por Tipo">
-          <PieChartWithCenterLabel />
+          <PieChartWithCenterLabel callType={callType} />
         </CardSection>
         <CardSection label="Absorção N1">
-          <RadialBar />
+          <RadialBar dataSD={closedBySD} dataField={closedByField} />
         </CardSection>
         <CardSection
           label="Aging dos chamados - Incidentes"

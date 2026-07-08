@@ -4,17 +4,6 @@ import { useDrawingArea } from "@mui/x-charts/hooks";
 import { styled } from "@mui/material/styles";
 import { useTheme } from "../../contexts/ThemeContext";
 
-const data = [
-  { value: 55, label: "Solicitação", color: "#1E3A8A" },
-  { value: 21, label: "Incidente", color: "#2563EB" },
-  { value: 15, label: "Mudança", color: "#60A5FA" },
-  { value: 20, label: "Ativ. de mudança", color: "#BAE6FD" },
-];
-
-const total = data
-  .map((valor) => valor.value)
-  .reduce((acc, valorAtual) => acc + valorAtual, 0);
-
 const size = {
   width: 200,
   height: 250,
@@ -29,6 +18,7 @@ const StyledText = styled("text")(() => ({
 function PieCenterLabel({ children }: { children: React.ReactNode }) {
   const { isDark } = useTheme();
   const { width, height, left, top } = useDrawingArea();
+
   return (
     <StyledText
       x={left + width / 2}
@@ -40,8 +30,32 @@ function PieCenterLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function PieChartWithCenterLabel() {
+type PieChartWithCenterLabelProps = {
+  callType: Record<string, number>;
+};
+
+export default function PieChartWithCenterLabel({
+  callType,
+}: PieChartWithCenterLabelProps) {
   const { isDark } = useTheme();
+  const { incidents, request, operatorChange, operatorChangeActivities } =
+    callType;
+
+  const data = [
+    { value: request, label: "Solicitação", color: "#1E3A8A" },
+    { value: incidents, label: "Incidente", color: "#2563EB" },
+    { value: operatorChange, label: "Mudança", color: "#60A5FA" },
+    {
+      value: operatorChangeActivities,
+      label: "Ativ. de mudança",
+      color: "#BAE6FD",
+    },
+  ];
+
+  const total = data
+    .map((valor) => valor.value)
+    .reduce((acc, valorAtual) => acc + valorAtual, 0);
+
   return (
     <PieChart
       slotProps={{
