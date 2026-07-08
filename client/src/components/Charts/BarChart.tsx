@@ -1,7 +1,8 @@
 import Box from "@mui/material/Box";
-import { BarChart } from "@mui/x-charts/BarChart";
-import { useTickets } from "../../hooks/useTickets";
 import { useTheme } from "../../contexts/ThemeContext";
+import type { Tickets } from "../../types/tickets";
+import { BarChart } from "@mui/x-charts/BarChart";
+import { SD_OPERATOR_NAME } from "../../constants/operatorName";
 
 const xLabels = [
   "Alexandre",
@@ -16,24 +17,20 @@ const xLabels = [
   "Samuel",
 ];
 
-const operatorGroup = [
-  "Diego Fonseca",
-  "Marcos Teixeira",
-  "Pedro Ramos",
-  "Rafael Nunes",
-  "Bruno Cardoso",
-  "Thiago Barros",
-  "Felipe Moreira",
-  "Gustavo Pires",
-  "Vinicius Farias",
-  "Eduardo Vieira",
-];
+const operatorGroup = SD_OPERATOR_NAME;
 
-export default function SimpleBarChart() {
-  const { open, closed } = useTickets();
+type SimpleBarChartProps = {
+  dataOpen: Tickets[];
+  dataClosed: Tickets[];
+};
+
+export default function SimpleBarChart({
+  dataOpen,
+  dataClosed,
+}: SimpleBarChartProps) {
   const { isDark } = useTheme();
 
-  const dataOpen = open.reduce(
+  const dOpen = dataOpen.reduce(
     (acc, item) => {
       const operatorName = item.createdBy;
 
@@ -48,7 +45,7 @@ export default function SimpleBarChart() {
     {} as Record<string, number>,
   );
 
-  const dataClosed = closed.reduce(
+  const dClosed = dataClosed.reduce(
     (acc, item) => {
       const operatorName = item.operator;
       if (!operatorName) return acc;
@@ -68,16 +65,22 @@ export default function SimpleBarChart() {
   const openData = listOpen;
   const closeData = listClosed;
   for (const operator of operatorGroup) {
-    listOpen.push(dataOpen[operator] || 0);
+    listOpen.push(dOpen[operator] || 0);
   }
 
   for (const operator of operatorGroup) {
-    listClosed.push(dataClosed[operator] || 0);
+    listClosed.push(dClosed[operator] || 0);
   }
 
   return (
     <Box sx={{ width: "100%", height: 250 }}>
       <BarChart
+        sx={{
+          "& .MuiBarChart-label ": {
+            fill: isDark ? "#ffffff" : "#1c2b3a",
+          },
+        }}
+        borderRadius={2}
         slotProps={{
           legend: {
             sx: {

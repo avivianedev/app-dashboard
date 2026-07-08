@@ -1,28 +1,39 @@
 import { useEffect, useState } from "react";
-import type { DailyTickets } from "../types/tickets";
-import { fetchDailyTickets } from "../services/ticketService";
+import type { Tickets } from "../types/tickets";
+import {
+  fetchDailyTickets,
+  fetchTicketsByType,
+} from "../services/ticketService";
 import {
   getCategoryCounts,
   getClosedTickets,
+  getClosedTicketsByField,
+  getClosedTicketsBySD,
   getNewTickets,
   getOpenTickets,
   getSlaAtRiskTickets,
 } from "../utils/ticketUtils";
 
 export const useTickets = () => {
-  const [tickets, setTicket] = useState<DailyTickets[]>([]);
+  const [tickets, setTicket] = useState<Tickets[]>([]);
+  const [callType, setcallType] = useState<Record<string, number>>({});
   const [currentDate, setCurrentDate] = useState("");
   const [isLoading, setisLoading] = useState(false);
 
   const loadTickets = async () => {
     try {
       setisLoading(true);
-      const response = await fetchDailyTickets();
+      const [response, callTypeCounts] = await Promise.all([
+        fetchDailyTickets(),
+        fetchTicketsByType(),
+      ]);
+
       if (response.length > 0) {
         const newDate = new Date().toLocaleString();
         setCurrentDate(newDate);
         localStorage.setItem("currentDate", newDate);
         setTicket(response);
+        setcallType(callTypeCounts);
         setisLoading(false);
       }
     } catch (error) {
@@ -47,16 +58,16 @@ export const useTickets = () => {
 
   const open = getOpenTickets(tickets);
   const closed = getClosedTickets(tickets);
-  //const pending = getPendingTickets(tickets);
+  const closedBySD = getClosedTicketsBySD(tickets);
   const new_ticket = getNewTickets(tickets);
   const categoryCounts = getCategoryCounts(open);
   const sla_at_risk = getSlaAtRiskTickets(open);
 
-  console.log("sla_risco", sla_at_risk);
-
   const top5 = Object.entries(categoryCounts)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 5);
+
+  const closedByField = getClosedTicketsByField(closed);
 
   return {
     currentDate,
@@ -68,5 +79,8 @@ export const useTickets = () => {
     isLoading,
     new_ticket,
     sla_at_risk,
+    callType,
+    closedBySD,
+    closedByField,
   };
 };

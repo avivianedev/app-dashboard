@@ -1,8 +1,21 @@
 import ReactApexChart from "react-apexcharts";
 import { useTheme } from "../../contexts/ThemeContext";
+import type { Tickets } from "../../types/tickets";
 
-const RadialBar = () => {
+type RadialBarProps = {
+  dataSD: Tickets[];
+  dataField: Tickets[];
+};
+
+const RadialBar = ({ dataField, dataSD }: RadialBarProps) => {
   const { isDark } = useTheme();
+  const total = dataField.length + dataSD.length;
+  const series = [
+    Math.round((dataSD.length / total) * 100),
+    Math.round((dataField.length / total) * 100),
+  ];
+
+  const percent = Math.round((dataSD.length / total) * 100);
   const options = {
     chart: { type: "radialBar" },
     plotOptions: {
@@ -15,7 +28,7 @@ const RadialBar = () => {
             color: isDark ? "#e2e8f0" : "#1c2b3a",
             show: true,
             label: "Absorção N1",
-            formatter: () => "87%",
+            formatter: () => `${percent}%`,
           },
         },
       },
@@ -23,12 +36,6 @@ const RadialBar = () => {
     labels: ["N1", "Field"],
     colors: ["#1D4ED8", "#3B82F6"],
   };
-
-  const total = 320 + 47;
-  const series = [
-    Math.round((320 / total) * 100), // N1
-    Math.round((47 / total) * 100), // Field
-  ];
 
   return (
     <ReactApexChart
