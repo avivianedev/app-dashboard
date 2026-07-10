@@ -8,7 +8,6 @@
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
   transition: border-color 0.2s ease;
   width: 100%;
-
   background-color: transparent;
 
   .sectionTitle {
@@ -37,12 +36,6 @@
   }
 
   &.purple {
-    // background: linear-gradient(
-    //   to bottom,
-    //   $bg-gradient-top,
-    //   $bg-gradient-bottom
-    // );
-
     background: linear-gradient(135deg, #4338ca, #7c3aed);
   }
 

@@ -128,26 +128,31 @@ export const Overview = () => {
       </Container>
 
       <Container>
-        <CardSection label="Principais Categorias do dia">
+        <CardSection label="Principais Categorias do dia" isLoading={isLoading}>
           <PieChartComponent data={top5} />
         </CardSection>
 
-        <CardSection label="Chamados por Operador" minWidth="fluid">
+        <CardSection
+          label="Chamados por Operador"
+          minWidth="fluid"
+          isLoading={isLoading}
+        >
           <SimpleBarChart dataOpen={open} dataClosed={closedBySD} />
         </CardSection>
       </Container>
 
       <Container>
-        <CardSection label="Chamados por Tipo">
+        <CardSection label="Chamados por Tipo" isLoading={isLoading}>
           <PieChartWithCenterLabel callType={callType} />
         </CardSection>
-        <CardSection label="Absorção N1">
+        <CardSection label="Absorção N1" isLoading={isLoading}>
           <RadialBar dataSD={closedBySD} dataField={closedByField} />
         </CardSection>
         <CardSection
           label="Aging dos chamados - Incidentes"
           background="purple"
           color="white"
+          isLoading={isLoading}
         >
           <Table />
         </CardSection>
