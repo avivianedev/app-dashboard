@@ -4,10 +4,11 @@
 
 .container {
   margin: 0 auto;
+  padding: 10px 32px;
 }
 
 .content {
-  margin: $spacing-xl $spacing-2xl;
+  //margin: $spacing-xl $spacing-2xl;
   display: flex;
   gap: 18px;
   justify-content: space-evenly;
@@ -23,6 +24,7 @@
     margin-top: 0;
     width: 100%;
     display: flex;
+    padding: 0;
   }
 
   .content {

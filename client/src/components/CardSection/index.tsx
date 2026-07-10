@@ -1,3 +1,4 @@
+import Variants from "../Skeleton";
 import style from "./CardSection.module.scss";
 import type { ReactNode } from "react";
 
@@ -7,7 +8,7 @@ interface CardSectionProps {
   background?: "default" | "purple";
   color?: "default" | "white";
   minWidth?: "default" | "fluid";
-  display?: "flex" | "grid";
+  isLoading?: boolean;
 }
 
 export const CardSection = ({
@@ -16,13 +17,16 @@ export const CardSection = ({
   color = "default",
   background = "default",
   minWidth = "default",
+  isLoading,
 }: CardSectionProps) => {
   return (
     <div
       className={`${style.cardSection} ${style[background]} ${style[minWidth]} glass-card`}
     >
       <h2 className={`${style.sectionTitle} ${style[color]}`}>{label}</h2>
-      <div className={`${style.cardWrapper}`}> {children}</div>
+      <div className={`${style.cardWrapper}`}>
+        {isLoading ? <Variants /> : children}
+      </div>
     </div>
   );
 };
