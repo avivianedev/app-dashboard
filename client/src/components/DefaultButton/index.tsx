@@ -1,4 +1,4 @@
-import { useTheme } from "../../contexts/ThemeContext";
+import { useTheme } from "../../contexts/ThemeContext/ThemeContext";
 import style from "./DefaultButton.module.scss";
 import { Button, CircularProgress } from "@mui/material";
 

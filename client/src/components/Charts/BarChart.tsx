@@ -1,8 +1,9 @@
 import Box from "@mui/material/Box";
-import { useTheme } from "../../contexts/ThemeContext";
+
 import type { Tickets } from "../../types/tickets";
 import { BarChart } from "@mui/x-charts/BarChart";
 import { SD_OPERATOR_NAME } from "../../constants/operatorName";
+import { useTheme } from "../../contexts/ThemeContext/ThemeContext";
 
 const xLabels = [
   "Alexandre",
