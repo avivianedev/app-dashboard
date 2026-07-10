@@ -1,6 +1,6 @@
 import ReactApexChart from "react-apexcharts";
-import { useTheme } from "../../contexts/ThemeContext";
 import type { Tickets } from "../../types/tickets";
+import { useTheme } from "../../contexts/ThemeContext/ThemeContext";
 
 type RadialBarProps = {
   dataSD: Tickets[];

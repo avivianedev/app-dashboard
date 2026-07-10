@@ -5,7 +5,7 @@ import { Heading } from "../Heading";
 import { LastUpdatedText } from "../LastUpdatedText";
 import CustomizedSwitches from "../Switch";
 import { useEffect } from "react";
-import { useTheme } from "../../contexts/ThemeContext";
+import { useTheme } from "../../contexts/ThemeContext/ThemeContext";
 
 type PageHeaderProps = {
   onRefresh: () => void;

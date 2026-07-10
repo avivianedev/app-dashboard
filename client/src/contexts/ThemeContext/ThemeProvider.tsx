@@ -6,16 +6,14 @@ type TaskContextProviderProps = {
 };
 
 export const ThemeProvider = ({ children }: TaskContextProviderProps) => {
-  const [isDark, setIsDark] = useState(
-    localStorage.getItem("theme") === "dark",
-  );
+  const [isDark, setIsDark] = useState(localStorage.getItem("App") === "dark");
 
   const toggleTheme = () => {
-    const theme = isDark ? "light" : "dark";
+    const App = isDark ? "light" : "dark";
     setIsDark(!isDark);
-    localStorage.setItem("theme", theme);
-    const newtheme = localStorage.getItem("theme") || "";
-    document.documentElement.setAttribute("data-theme", newtheme);
+    localStorage.setItem("App", App);
+    const newApp = localStorage.getItem("App") || "";
+    document.documentElement.setAttribute("data-App", newApp);
   };
 
   return (

@@ -13,16 +13,18 @@ import {
   getOpenTickets,
   getSlaAtRiskTickets,
 } from "../utils/ticketUtils";
+import { useNotification } from "../contexts/NotificationContext/NotificationContext";
 
 export const useTickets = () => {
   const [tickets, setTicket] = useState<Tickets[]>([]);
   const [callType, setcallType] = useState<Record<string, number>>({});
   const [currentDate, setCurrentDate] = useState("");
   const [isLoading, setisLoading] = useState(false);
+  const { notifyError } = useNotification();
 
   const loadTickets = async () => {
+    setisLoading(true);
     try {
-      setisLoading(true);
       const [response, callTypeCounts] = await Promise.all([
         fetchDailyTickets(),
         fetchTicketsByType(),
@@ -37,8 +39,11 @@ export const useTickets = () => {
         setisLoading(false);
       }
     } catch (error) {
-      console.log("Erro ao conectar a API", error);
-
+      console.error("Erro ao carregar tickets:", error);
+      notifyError(
+        error instanceof Error ? error.message : "Erro ao conectar com a API",
+      );
+      setisLoading(false);
       return false;
     }
     setisLoading(false);
