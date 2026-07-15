@@ -1,14 +1,16 @@
 import style from "./Table.module.scss";
 
-const data = [
-  { ticket: "C2606-1234", description: "Desbloqueio de login", time: "299:41" },
-  { ticket: "C2606-1234", description: "Windows", time: "299:41" },
-  { ticket: "C2606-1234", description: "SISTEMAS", time: "299:41" },
-  { ticket: "C2606-1234", description: "VPN", time: "299:41" },
-  { ticket: "C2606-1234", description: "TOPDESK", time: "299:41" },
-];
+interface AgingTicket {
+  number: string;
+  subcategory: string | null;
+  diffInHours: number;
+}
 
-export const Table = () => {
+type TableProps = {
+  tickets: AgingTicket[];
+};
+
+export const Table = ({ tickets }: TableProps) => {
   return (
     <table className={`${style.tableContainer} `}>
       <thead className={`${style.thead}`}>
@@ -19,11 +21,11 @@ export const Table = () => {
         </tr>
       </thead>
       <tbody className={style.tBody}>
-        {data.map((d, index) => (
+        {tickets.map((ticket, index) => (
           <tr className={style.tRow} key={index}>
-            <td className={style.tData}>{d.ticket}</td>
-            <td className={style.tData}>{d.description}</td>
-            <td className={style.tData}>{d.time}</td>
+            <td className={style.tData}>{ticket.number}</td>
+            <td className={style.tData}>{ticket.subcategory}</td>
+            <td className={style.tData}>{ticket.diffInHours.toFixed(2)}</td>
           </tr>
         ))}
       </tbody>

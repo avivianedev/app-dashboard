@@ -5,6 +5,7 @@ import {
   fetchTicketsByType,
 } from "../services/ticketService";
 import {
+  getAgingIncidents,
   getCategoryCounts,
   getClosedTickets,
   getClosedTicketsByField,
@@ -74,6 +75,11 @@ export const useTickets = () => {
 
   const closedByField = getClosedTicketsByField(closed);
 
+  const aging = getAgingIncidents(open);
+  const topAging = aging
+    .sort((a, b) => b.diffInHours - a.diffInHours)
+    .slice(0, 5);
+
   return {
     currentDate,
     top5,
@@ -87,5 +93,6 @@ export const useTickets = () => {
     callType,
     closedBySD,
     closedByField,
+    topAging,
   };
 };

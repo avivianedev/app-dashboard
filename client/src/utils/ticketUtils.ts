@@ -83,3 +83,24 @@ export const getClosedTicketsByField = (closed: Tickets[]) => {
     listOperatorGroup.includes(ticket.operatorGroup),
   );
 };
+
+export const getAgingIncidents = (open: Tickets[]) => {
+  return open
+    .filter((ticket) => ticket.operatorGroup === "SC - Service Desk")
+    .filter((ticket) => ticket.callType === "Incidente")
+    .filter((ticket) => ticket.status !== "Fechado")
+
+    .map((ticket) => {
+      const now = new Date().getTime();
+      const diffInHours =
+        (now - new Date(ticket.creationDate).getTime()) / 1000 / 60 / 60;
+
+      const agingObject = {
+        number: ticket.number,
+        subcategory: ticket.subcategory,
+        diffInHours,
+      };
+
+      return agingObject;
+    });
+};

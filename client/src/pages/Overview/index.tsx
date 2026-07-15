@@ -31,6 +31,7 @@ export const Overview = () => {
     callType,
     closedBySD,
     closedByField,
+    topAging,
   } = useTickets();
 
   const TICKETS_KPIS = [
@@ -164,7 +165,7 @@ export const Overview = () => {
           isLoading={isLoading}
           padding="none"
         >
-          <Table />
+          <Table tickets={topAging} />
         </CardSection>
       </Container>
     </>
