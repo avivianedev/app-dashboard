@@ -23,16 +23,11 @@
   .container {
     margin-top: 0;
     width: 100%;
-    display: flex;
     padding: 0;
   }
 
   .content {
     margin: 1rem;
     flex-wrap: wrap;
-
-    &.title {
-      width: 100%;
-    }
   }
 }
