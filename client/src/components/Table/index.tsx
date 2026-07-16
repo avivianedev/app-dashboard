@@ -1,3 +1,4 @@
+import { formatteddiffInHours } from "../../utils/formattedDate";
 import style from "./Table.module.scss";
 
 interface AgingTicket {
@@ -25,7 +26,9 @@ export const Table = ({ tickets }: TableProps) => {
           <tr className={style.tRow} key={index}>
             <td className={style.tData}>{ticket.number}</td>
             <td className={style.tData}>{ticket.subcategory}</td>
-            <td className={style.tData}>{ticket.diffInHours.toFixed(2)}</td>
+            <td className={style.tData}>
+              {formatteddiffInHours(ticket.diffInHours)}
+            </td>
           </tr>
         ))}
       </tbody>
