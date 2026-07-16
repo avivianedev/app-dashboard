@@ -7,9 +7,9 @@ interface CardSectionProps {
   children: ReactNode;
   background?: "default" | "purple";
   color?: "default" | "white";
-  minWidth?: "default" | "fluid";
   padding?: "default" | "none";
   isLoading?: boolean;
+  span?: number;
 }
 
 export const CardSection = ({
@@ -17,13 +17,14 @@ export const CardSection = ({
   children,
   color = "default",
   background = "default",
-  minWidth = "default",
   isLoading,
   padding = "default",
+  span = 12,
 }: CardSectionProps) => {
   return (
     <div
-      className={`${style.cardSection} ${style[background]} ${style[minWidth]} ${style[padding]} glass-card`}
+      style={{ gridColumn: `span ${span}` }}
+      className={`${style.cardSection} ${style[background]} ${style[padding]}  glass-card`}
     >
       <h2 className={`${style.sectionTitle} ${style[color]}`}>{label}</h2>
       <div className={`${style.cardWrapper}`}>

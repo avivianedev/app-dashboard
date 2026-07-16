@@ -8,12 +8,12 @@
 }
 
 .content {
-  //margin: $spacing-xl $spacing-2xl;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
   gap: 18px;
-  justify-content: space-evenly;
 
   &.title {
+    display: flex;
     justify-content: space-between;
     align-items: center;
   }
@@ -27,6 +27,7 @@
   }
 
   .content {
+    display: flex;
     margin: 1rem;
     flex-wrap: wrap;
   }

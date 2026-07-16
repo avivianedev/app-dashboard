@@ -103,7 +103,7 @@ export const Overview = () => {
       </Container>
 
       <Container>
-        <CardSection label="Chamados">
+        <CardSection label="Chamados" span={6}>
           {TICKETS_KPIS.map((kpi) => (
             <KpiCard
               key={kpi.id}
@@ -115,7 +115,7 @@ export const Overview = () => {
           ))}
         </CardSection>
 
-        <CardSection label="Telefonia">
+        <CardSection label="Telefonia" span={6}>
           {TELEPHONY_KPIS.map((kpi) => (
             <KpiCard
               key={kpi.id}
@@ -133,15 +133,16 @@ export const Overview = () => {
           label="Principais Categorias do dia"
           isLoading={isLoading}
           padding="none"
+          span={4}
         >
           <PieChartComponent data={top5} />
         </CardSection>
 
         <CardSection
           label="Chamados por Operador"
-          minWidth="fluid"
           isLoading={isLoading}
           padding="none"
+          span={8}
         >
           <SimpleBarChart dataOpen={open} dataClosed={closedBySD} />
         </CardSection>
@@ -152,10 +153,16 @@ export const Overview = () => {
           label="Chamados por Tipo"
           isLoading={isLoading}
           padding="none"
+          span={4}
         >
           <PieChartWithCenterLabel callType={callType} />
         </CardSection>
-        <CardSection label="Absorção N1" isLoading={isLoading} padding="none">
+        <CardSection
+          label="Absorção N1"
+          isLoading={isLoading}
+          padding="none"
+          span={4}
+        >
           <RadialBar dataSD={closedBySD} dataField={closedByField} />
         </CardSection>
         <CardSection
@@ -164,6 +171,7 @@ export const Overview = () => {
           color="white"
           isLoading={isLoading}
           padding="none"
+          span={4}
         >
           <Table tickets={topAging} />
         </CardSection>
