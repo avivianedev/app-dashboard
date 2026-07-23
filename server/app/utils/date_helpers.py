@@ -1,5 +1,6 @@
 import datetime
 from zoneinfo import ZoneInfo 
+from datetime import date, timedelta
 
 
 fuso_horario = ZoneInfo("America/Sao_Paulo") 
@@ -32,3 +33,25 @@ def transform_today_date():
 def month_start_date():
     today = datetime.datetime.now().replace(day=1)    
     return today.strftime('%Y-%m-%d' )
+
+
+def generate_formatted_date(date, format):
+    return date.strftime(format)
+
+
+def generate_date_range():
+    today = date.today()
+    
+    yesterday = today - timedelta(days=1)    
+    inicial_date = yesterday.replace(day=1)
+    end_date = yesterday
+    
+    return inicial_date, end_date
+
+
+def generate_date_today(): 
+    inicial_date = date.today()
+    end_date = date.today()
+    
+    return inicial_date, end_date
+
