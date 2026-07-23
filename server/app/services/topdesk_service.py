@@ -1,9 +1,3 @@
-from datetime import date
-import datetime
-from tarfile import NUL
-import time
-from urllib import response
-
 import requests
 from requests.auth import HTTPBasicAuth
 from dotenv import load_dotenv

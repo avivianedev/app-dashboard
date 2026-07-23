@@ -19,6 +19,8 @@ import PieChartWithCenterLabel from "../../components/Charts/PieCenterLabel";
 import RadialBar from "../../components/Charts/RadialBar";
 import { PageHeader } from "../../components/PageHeader";
 import { useTickets } from "../../hooks/useTickets";
+import { useTelephony } from "../../hooks/useTelephony";
+import { calculateAvgAbandoneds } from "../../utils/telephonyUtils";
 
 export const Overview = () => {
   const {
@@ -33,6 +35,8 @@ export const Overview = () => {
     closedByField,
     topAging,
   } = useTickets();
+
+  const dataTelephony = useTelephony();
 
   const TICKETS_KPIS = [
     {
@@ -71,28 +75,33 @@ export const Overview = () => {
       label: "Recebidas",
       icon: <PhoneCall size={18} className="icon-phone color1" />,
       color: "blueNeutro",
-      value: "27",
+      value: dataTelephony?.received,
     },
     {
       id: "abd",
       label: "Abandonos",
       icon: <PhoneOff size={18} className="icon-phone color2" />,
       color: "redNegative",
-      value: "2%",
+      value: dataTelephony
+        ? calculateAvgAbandoneds(
+            dataTelephony.abandoned,
+            dataTelephony.received,
+          )
+        : null,
     },
     {
       id: "tme",
       label: "TME",
       icon: <Clock size={18} className="icon-phone color3" />,
       color: "attention",
-      value: "00:00:12",
+      value: dataTelephony?.avg_tme,
     },
     {
       id: "tma",
       label: "TMA",
       icon: <UserCheck size={18} className="icon-phone color4" />,
       color: "purple",
-      value: "00:00:12",
+      value: dataTelephony?.avg_tma,
     },
   ];
 

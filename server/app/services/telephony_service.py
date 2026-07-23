@@ -152,14 +152,14 @@ class VerisysSeleniumEngine(BaseAutomationEngine):
                                             
             index_received = 8
             index_abandoned = 15, 16, 17, 18
-            index_avg_wait_time = 19
-            index_avg_handle_time = 20
+            index_avg_tma = 19
+            index_avg_tme = 20
             
             column_by_field = {
                 "received": index_received,
                 "abandoned": index_abandoned,
-                "avg_wait_time": index_avg_wait_time,
-                "avg_handle_time": index_avg_handle_time,
+                "avg_tme": index_avg_tme,
+                "avg_tma": index_avg_tma,
             } 
 
             result = {}
@@ -225,11 +225,12 @@ class VerisysSeleniumEngine(BaseAutomationEngine):
                 self.select_report(config["report_selection"])
                 self.select_groups(config["groups_dac"])
                 response = self.select_options_report(config['columns'])
-                logger.info('Automação Selenium executada com sucesso')
-                return response
+                logger.info('Automação Selenium executada com sucesso')                
             except Exception as e:
                 logger.exception(f"[ERROR] run_report falhou: {e}")
                 return None
+            
+            return response
             
     def close(self,):
         if self.driver:            
