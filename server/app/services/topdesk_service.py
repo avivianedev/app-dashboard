@@ -9,6 +9,7 @@ load_dotenv()
 
 API_ITSM_USER = os.getenv("API_ITSM_USER")
 API_ITSM_TOKEN = os.getenv("API_ITSM_TOKEN")
+API_BASE_URL = os.getenv("API_BASE_URL")
 
 if not (API_ITSM_USER and API_ITSM_TOKEN):
     raise ValueError('Erro credenciais da API')
@@ -18,7 +19,7 @@ basic = HTTPBasicAuth(API_ITSM_USER, API_ITSM_TOKEN)
 
 def get_daily_incidents():
     try:          
-        url = "https://suaempresa.topdesk.net/tas/api/incidents"               
+        url = f"{API_BASE_URL}/incidents"                   
         current_date = transform_today_date()
         
         query_params = {
@@ -26,7 +27,7 @@ def get_daily_incidents():
            'pageSize' : 5000,            
        }        
         
-        r = requests.get(url, params=query_params, auth=basic, timeout=10)
+        r = requests.get(url, params=query_params, auth=basic, timeout=10) # type: ignore
         r.raise_for_status()
         response = r.json()
         resultados = [
@@ -64,7 +65,7 @@ def get_daily_incidents():
 
 def get_monthly_incidents():
     try:       
-        url = "https://suaempresa.topdesk.net/tas/api/incidents"               
+        url = f"{API_BASE_URL}/incidents"               
         current_date_response = month_start_date()      
 
         query_params = {
@@ -72,7 +73,7 @@ def get_monthly_incidents():
            'pageSize' : 5000,            
        }        
         
-        r = requests.get(url, params=query_params, auth=basic, timeout=10)
+        r = requests.get(url, params=query_params, auth=basic, timeout=10) # type: ignore
         r.raise_for_status()
         response = r.json()
         resultados = [
@@ -108,7 +109,7 @@ def get_monthly_incidents():
 
 def get_operatorChangeActivities():
     try:
-        url = "https://suaempresa.topdesk.net/tas/api/operatorChangeActivities"
+        url = f"{API_BASE_URL}/operatorChangeActivities"
         current_date = f'{transform_today_date()}T00:00:00Z' 
 
         query_params = {
@@ -147,7 +148,7 @@ def get_operatorChangeActivities():
     
 def get_operatorChanges():
     try:
-        url = "https://suaempresa.topdesk.net/tas/api/operatorChanges/"
+        url = f"{API_BASE_URL}/operatorChanges/"
         current_date = f'{transform_today_date()}T00:00:00Z' 
 
         query_params = {
