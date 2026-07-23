@@ -21,6 +21,7 @@ import { PageHeader } from "../../components/PageHeader";
 import { useTickets } from "../../hooks/useTickets";
 import { useTelephony } from "../../hooks/useTelephony";
 import { calculateAvgAbandoneds } from "../../utils/telephonyUtils";
+import { convertTimeDifference } from "../../utils/formattedDate";
 
 export const Overview = () => {
   const {
@@ -37,6 +38,10 @@ export const Overview = () => {
   } = useTickets();
 
   const dataTelephony = useTelephony();
+
+  const diff_minutes = dataTelephony
+    ? convertTimeDifference(dataTelephony.updated_at)
+    : null;
 
   const TICKETS_KPIS = [
     {
@@ -124,7 +129,15 @@ export const Overview = () => {
           ))}
         </CardSection>
 
-        <CardSection label="Telefonia" span={6}>
+        <CardSection
+          label="Telefonia"
+          span={6}
+          subtitle={
+            diff_minutes !== null
+              ? `Atualizado há ${Math.round(diff_minutes)} min`
+              : "..."
+          }
+        >
           {TELEPHONY_KPIS.map((kpi) => (
             <KpiCard
               key={kpi.id}

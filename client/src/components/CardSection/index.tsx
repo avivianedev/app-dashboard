@@ -10,6 +10,7 @@ interface CardSectionProps {
   padding?: "default" | "none";
   isLoading?: boolean;
   span?: number;
+  subtitle?: string;
 }
 
 export const CardSection = ({
@@ -20,13 +21,18 @@ export const CardSection = ({
   isLoading,
   padding = "default",
   span = 12,
+  subtitle = "",
 }: CardSectionProps) => {
   return (
     <div
       style={{ gridColumn: `span ${span}` }}
-      className={`${style.cardSection} ${style[background]} ${style[padding]}  glass-card`}
+      className={`${style.cardSection} ${style[background]} ${style[padding]} glass-card`}
     >
-      <h2 className={`${style.sectionTitle} ${style[color]}`}>{label}</h2>
+      <div className={style.sectionTitle}>
+        <h2 className={`${style.title} ${style[color]} `}>{label}</h2>
+        <span className={style.subtitle}>{subtitle}</span>
+      </div>
+
       <div className={`${style.cardWrapper}`}>
         {isLoading ? <Variants /> : children}
       </div>

@@ -22,3 +22,10 @@ export const formatteddiffInHours = (diffInHours: number) => {
 
   return `${formattedHour}: ${formattedMinutes}`;
 };
+
+export const convertTimeDifference = (timestamp: number) => {
+  const currentDate = new Date().getTime();
+  const diff_minutes = (currentDate - timestamp * 1000) / 1000 / 60;
+
+  return diff_minutes;
+};
