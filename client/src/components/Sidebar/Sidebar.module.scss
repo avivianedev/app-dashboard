@@ -2,11 +2,10 @@
 
 .sidebarContainer {
   width: $sidebar-width;
-  //height: 100vh;
   min-height: 100vh;
   background: var(--sidebar-bg);
   position: relative;
-  transition: width $transition-fast;
+  transition: width $transition-base;
   display: flex;
   flex-direction: column;
   color: var(--sidebar-section-label);
@@ -41,7 +40,6 @@
     .navList {
       display: flex;
       flex-direction: column;
-      //min-width: 197px;
       .logout {
         min-width: 100%;
         position: absolute;
@@ -54,8 +52,14 @@
         cursor: pointer;
         padding: $spacing-sm;
         gap: 10px;
-        border-left: 4px solid transparent; //height: 40px;
+        border-left: 4px solid transparent;
         height: 42px;
+
+        .navLink {
+          transition:
+            opacity $transition-fast,
+            max-width $transition-fast;
+        }
 
         &:hover,
         &.active {
@@ -71,6 +75,10 @@
           .navLink {
             font-weight: $font-weight-semibold;
             color: $text-on-dark;
+            transition:
+              opacity $transition-fast,
+              max-width $transition-fast;
+            white-space: nowrap;
           }
         }
 
@@ -84,8 +92,7 @@
             font-size: $spacing-lg;
             color: $sidebar-section-label;
             font-weight: $font-weight-semibold;
-
-            //
+            transition: opacity $transition-base;
           }
         }
       }
@@ -110,7 +117,8 @@
 
     .menuContainer {
       width: $sidebar-width-collapsed;
-      transition: width $transition-fast;
+      transition: width $transition-base;
+
       .navList {
         min-width: 100%;
         align-items: center;
@@ -136,10 +144,8 @@
 @media (max-width: 1024px) {
   .sidebarContainer {
     width: 100%;
-    //height: auto;
     min-height: auto;
     justify-content: space-between;
-    //transition: width $transition-fast;
     transition:
       max-height $transition-fast,
       opacity $transition-fast,
