@@ -269,17 +269,8 @@ $glass-border: rgba(255, 255, 255, 0.15);
 
 $color-border-glass: #9a91fb;
 
-$glass-background: rgba(255, 255, 255, 0.06); // Fundo branco bem translúcido
-$glass-border: rgba(
-  255,
-  255,
-  255,
-  0.15
-); // Borda sutil para dar o reflexo do vidro
-$glass-shadow: rgba(0, 0, 0, 0.15); // Sombra suave para dar profundidade
+$glass-background: rgba(255, 255, 255, 0.06);
+$glass-border: rgba(255, 255, 255, 0.15);
+$glass-shadow: rgba(0, 0, 0, 0.15);
 $text-white: #ffffff;
 $table-header-bg: rgba(255, 255, 255, 0.08);
-
-// -----------------------------------------------------------------------------
-// Dark-Theme
-// -----------------------------------------------------------------
