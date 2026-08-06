@@ -14,16 +14,10 @@ export default function PieChartComponent({ data }: PieChartProps) {
     height: 250,
   };
 
-  const categorys =
-    data.length > 0
-      ? [
-          { label: data[0][0], value: data[0][1], color: "#1E3A8A" },
-          { label: data[1][0], value: data[1][1], color: "#1D4ED8" },
-          { label: data[2][0], value: data[2][1], color: "#3B82F6" },
-          { label: data[3][0], value: data[3][1], color: "#93C5FD" },
-          { label: data[4][0], value: data[4][1], color: "#BFDBFE" },
-        ]
-      : [];
+  const colors = ["#1E3A8A", "#1D4ED8", "#3B82F6", "#93C5FD", "#BFDBFE"];
+  const categorys = data.map((element, index) => {
+    return { label: element[0], value: element[1], color: colors[index] };
+  });
 
   return (
     <PieChart
