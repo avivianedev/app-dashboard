@@ -7,13 +7,15 @@ Dashboard interno de indicadores para lideranças de uma equipe de Tecnologia �
 ![status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
-<!-- 📸 Screenshot -->
+## 📸 Screenshot
 
-| Light Mode | Dark Mode |
-<img src="docs/screenshots/dark_mode.png" width="300" height="auto" alt="Versão dark mode"> | <img src="docs/screenshots/light_mode.png" width="300" height="auto" alt="Versão light mode">
+| Light Mode                                                                    | Dark Mode                                                                       |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| <img src="docs/screenshots/dark_mode.png" width="450" alt="Versão dark mode"> | <img src="docs/screenshots/light_mode.png" width="450" alt="Versão light mode"> |
 
-| mobile | Ipad / Tablet |
-<img src="docs/screenshots/mobile.png" width="300" alt="Versão mobile"> | <img src="docs/screenshots/ipad.png" width="300" alt="Versão Tablet/Ipad">
+| mobile                                                                  | Ipad / Tablet                                                              |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| <img src="docs/screenshots/mobile.png" width="300" alt="Versão mobile"> | <img src="docs/screenshots/ipad.png" width="300" alt="Versão Tablet/Ipad"> |
 
 ## Sobre o projeto
 
