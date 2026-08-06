@@ -9,13 +9,21 @@ Dashboard interno de indicadores para lideranças de uma equipe de Tecnologia �
 
 ## 📸 Screenshot
 
-| Light Mode                                                                    | Dark Mode                                                                       |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| <img src="docs/screenshots/dark_mode.png" width="450" alt="Versão dark mode"> | <img src="docs/screenshots/light_mode.png" width="450" alt="Versão light mode"> |
+| Light Mode                                                                      |
+| ------------------------------------------------------------------------------- |
+| <img src="docs/screenshots/light_mode.png" width="450" alt="Versão light mode"> |
 
-| mobile                                                                  | Ipad / Tablet                                                              |
-| ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| <img src="docs/screenshots/mobile.png" width="300" alt="Versão mobile"> | <img src="docs/screenshots/ipad.png" width="300" alt="Versão Tablet/Ipad"> |
+| Dark Mode                                                                     |
+| ----------------------------------------------------------------------------- |
+| <img src="docs/screenshots/dark_mode.png" width="450" alt="Versão dark mode"> |
+
+| mobile                                                                  |
+| ----------------------------------------------------------------------- |
+| <img src="docs/screenshots/mobile.png" width="300" alt="Versão mobile"> |
+
+| Ipad / Tablet                                                              |
+| -------------------------------------------------------------------------- |
+| <img src="docs/screenshots/ipad.png" width="300" alt="Versão Tablet/Ipad"> |
 
 ## Sobre o projeto
 
