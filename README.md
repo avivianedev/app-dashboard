@@ -9,21 +9,17 @@ Dashboard interno de indicadores para lideranças de uma equipe de Tecnologia �
 
 ## 📸 Screenshot
 
-| Light Mode                                                                      |
+| Desktop - Light Mode                                                            |
 | ------------------------------------------------------------------------------- |
 | <img src="docs/screenshots/light_mode.png" width="450" alt="Versão light mode"> |
 
-| Dark Mode                                                                     |
+| Desktop - Dark Mode                                                           |
 | ----------------------------------------------------------------------------- |
 | <img src="docs/screenshots/dark_mode.png" width="450" alt="Versão dark mode"> |
 
-| mobile                                                                  |
-| ----------------------------------------------------------------------- |
-| <img src="docs/screenshots/mobile.png" width="300" alt="Versão mobile"> |
-
-| Ipad / Tablet                                                              |
-| -------------------------------------------------------------------------- |
-| <img src="docs/screenshots/ipad.png" width="300" alt="Versão Tablet/Ipad"> |
+| Mobile - Light mode                                                                      | Mobile - Dark mode                                                                       |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| <img src="docs/screenshots/mobile-light.png" width="300" alt="Versão mobile modo claro"> | <img src="docs/screenshots/mobile-dark.png" width="300" alt="Versão mobile modo escuro"> |
 
 ## Sobre o projeto
 
