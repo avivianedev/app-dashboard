@@ -9,17 +9,17 @@ Dashboard interno de indicadores para lideranças de uma equipe de Tecnologia �
 
 ## 📸 Screenshot
 
-| Desktop - Light Mode                                                            |
-| ------------------------------------------------------------------------------- |
-| <img src="docs/screenshots/light_mode.png" width="450" alt="Versão light mode"> |
+| Desktop - Light Mode                                                                 | Desktop - Light Mode                                                                    |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| <img src="docs/screenshots/light_mode_blur.png" width="450" alt="Versão light mode"> | <img src="docs/screenshots/light_mode_blur_01.png" width="450" alt="Versão light mode"> |
 
-| Desktop - Dark Mode                                                           |
-| ----------------------------------------------------------------------------- |
-| <img src="docs/screenshots/dark_mode.png" width="450" alt="Versão dark mode"> |
+| Desktop - Dark Mode                                                                | Desktop - Dark Mode                                                                   |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| <img src="docs/screenshots/dark_mode_blur.png" width="450" alt="Versão dark mode"> | <img src="docs/screenshots/dark_mode_blur_01.png" width="450" alt="Versão dark mode"> |
 
-| Mobile - Light mode                                                                      | Mobile - Dark mode                                                                       |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| <img src="docs/screenshots/mobile-light.png" width="300" alt="Versão mobile modo claro"> | <img src="docs/screenshots/mobile-dark.png" width="300" alt="Versão mobile modo escuro"> |
+| Mobile - Light mode                                                                           | Mobile - Dark mode                                                                            |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| <img src="docs/screenshots/mobile_light_blur.png" width="300" alt="Versão mobile modo claro"> | <img src="docs/screenshots/mobile-dark-blur.png" width="300" alt="Versão mobile modo escuro"> |
 
 ## Sobre o projeto
 
